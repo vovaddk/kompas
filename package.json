@@ -1,0 +1,50 @@
+{
+  "name": "kompas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "experiments"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,yellow \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run typecheck && npm run build -w client && npm run manifest:sizes && npm run build:client",
+    "build:client": "npm run build -w client",
+    "manifest:sizes": "node client/scripts/manifest-sizes.mjs",
+    "preview": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "typecheck": "tsc -p client --noEmit && tsc -p client/tsconfig.sw.json --noEmit && tsc -p server --noEmit && tsc -p experiments --noEmit",
+    "test": "vitest run",
+    "e2e": "npm run e2e -w experiments",
+    "axe": "npm run axe -w experiments",
+    "budget": "node client/scripts/budget.mjs",
+    "experiments": "npm run experiments -w experiments --",
+    "summarize": "npm run summarize -w experiments --",
+    "charts": "npm run charts -w experiments --",
+    "storm": "npm run storm -w experiments --",
+    "ux:analyze": "npm run ux:analyze -w experiments --",
+    "tunnel": "node scripts/tunnel.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

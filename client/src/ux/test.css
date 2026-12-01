@@ -1,0 +1,17 @@
+.ux > * { max-width: 60rem; }
+.ux-intro { font-size: 1.25rem; line-height: 1.45; }
+.ux-task { font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.25; letter-spacing: -0.03em; font-weight: 700; }
+.ux-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.ux-track > div { display: grid; gap: 0.4rem; }
+.ux-track i { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.ux-track i span { height: 10px; background: var(--line); }
+.ux-track i span.done { background: var(--ink); }
+.ux-track i span.now { background: color-mix(in srgb, var(--link) 45%, var(--line)); }
+.ux-track small { color: var(--ink-2); font-size: 0.86rem; }
+.sus { display: grid; gap: 1rem; }
+.sus-q { display: grid; grid-template-columns: 2rem minmax(0, 1fr); font-size: 1.08rem; }
+.sus-q span { font-weight: 300; font-size: 1.5rem; line-height: 1.1; }
+.likert { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+.likert .chip { justify-content: center; min-height: 3.4rem; border-radius: var(--r); font-size: 1.3rem; font-weight: 700; }
+.likert-ends { display: flex; justify-content: space-between; gap: 1rem; max-width: none; }
+.likert-ends span:last-child { text-align: end; }

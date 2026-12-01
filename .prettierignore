@@ -1,0 +1,6 @@
+node_modules
+dist
+experiments/results
+package-lock.json
+client/src/adaptive/sizes.generated.ts
+PROMPT*.md

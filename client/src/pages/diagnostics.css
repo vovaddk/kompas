@@ -1,0 +1,78 @@
+/* Діагностика: вимірювальний прилад. Числа табличні, шкали лінійні, рішення видно одразу. */
+.op-pick { min-width: min(100%, 20rem); }
+.t { min-width: 40rem; border-top: 0; }
+.t :is(th, td) { text-align: start; padding: 0.8rem 0.75rem; border-bottom: 2px solid var(--line); vertical-align: middle; font-size: 0.95rem; }
+.t thead th { font-weight: 500; font-size: 0.88rem; color: var(--ink-2); white-space: nowrap; }
+.t tbody th { font-weight: 700; white-space: nowrap; }
+.t td:nth-child(2):not(.n) { white-space: nowrap; }
+.t :is(td, th).n { text-align: end; white-space: nowrap; }
+.t :is(th, td):first-child { padding-inline-start: 0.2rem; position: sticky; left: 0; background: var(--paper); }
+.t tbody tr:hover > * { background: var(--sunken); }
+.t tr.best > *, .t tbody tr.best:hover > * { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.t tr.best > :first-child { padding-inline-start: 0.8rem; border-radius: var(--r-s) 0 0 var(--r-s); }
+.t tr.best > :last-child { border-radius: 0 var(--r-s) var(--r-s) 0; }
+.t tr.bad td, .t tr.bad th { color: var(--ink-2); font-weight: 400; }
+.t i:not([class]) { color: var(--ink-2); }
+.t sub { font-size: 0.75em; }
+.mark { margin-inline-start: 0.6rem; padding: 0.1rem 0.55rem; border-radius: 6px; background: #fff; color: #0b1020; font-size: 0.85rem; font-weight: 700; }
+.mark.live { background: none; color: inherit; box-shadow: 0 0 0 1.5px currentColor inset; }
+@media (prefers-color-scheme: dark) { .mark { background: #0b1020; color: #fff; } }
+.why span { display: inline-flex; gap: 0.4rem; align-items: flex-start; min-width: 10.5rem; line-height: 1.35; }
+.why .icon { width: 1.1em; height: 1.1em; margin-top: 0.2em; }
+.bar-cell { display: inline-block; vertical-align: middle; width: 5rem; height: 8px; background: color-mix(in srgb, currentColor 20%, transparent); overflow: clip; }
+.bar-cell span { display: block; height: 100%; background: currentColor; }
+.j .bar-cell { width: 3.2rem; margin-inline-start: 0.5rem; }
+.z { white-space: nowrap; }
+.conf { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
+.conf i { display: inline-flex; gap: 3px; }
+.conf i span { width: 7px; height: 14px; background: color-mix(in srgb, var(--control) 30%, transparent); }
+.conf i span.on { background: var(--ink); }
+.scroll.sheet { border: 0; border-top: 2px solid var(--rule); box-shadow: none; border-radius: 0; padding: 0; background: none; margin: 0; display: block; }
+
+.bench { padding: 1.6rem var(--pad); }
+@media (min-width: 46rem) { .bench { padding: 2.4rem 2.6rem; } }
+.cluster { display: grid; gap: 1.8rem; }
+.gauge { padding-top: 2.6rem; }
+.g-row { position: relative; display: flex; height: 5rem; border-bottom: 2px solid #fff; }
+.g-row i { display: block; }
+.g-good { background: #fff; }
+.g-mid { background: repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 10px); }
+.g-bad { flex: 1; background: rgb(255 255 255 / 12%); }
+.g-now { position: absolute; top: -0.7rem; bottom: 0; width: 6px; margin-left: -3px; background: #5b8cff; box-shadow: 0 0 0 2px #0b1020, 0 0 0 4px #fff; }
+.g-now span { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; background: #5b8cff; color: #0b1020; font-weight: 700; line-height: 1; padding: 0.42rem 0.6rem; border-radius: 8px; white-space: nowrap; box-shadow: 0 0 0 2px #fff; }
+.g-now span.l { left: -4px; translate: 0 0; }
+.g-now span.r { left: auto; right: -4px; translate: 0 0; }
+.g-hat { position: absolute; top: 0; bottom: 0; width: 0; border-left: 3px dashed #5b8cff; }
+.g-axis { position: relative; height: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.g-axis span { position: absolute; top: 0.4rem; translate: -50% 0; }
+.g-axis span:first-child { translate: 0 0; }
+.g-axis span:last-child { translate: -100% 0; }
+html[data-mode='full'] :is(.g-now, .g-hat) { transition: left 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); gap: 1.2rem 2rem; border-top: 2px solid var(--rule); padding-top: 1rem; }
+.reads > div { display: flex; flex-direction: column; justify-content: space-between; gap: 0.2rem; }
+.reads dt { font-size: 0.94rem; color: var(--ink-2); line-height: 1.3; }
+.reads dd { font-size: clamp(1.7rem, 4.4vw, 2.6rem); font-weight: 300; letter-spacing: -0.05em; line-height: 1.1; }
+.weights { display: grid; gap: 0.9rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.weights > div { display: grid; gap: 0.25rem; }
+.weights dt { color: var(--ink-2); }
+.weights sub { font-size: 0.75em; }
+.weights dd { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+.weights .bar-cell { width: 100%; height: 10px; }
+.bench .cols { margin-top: 0.6rem; }
+.bench .cols h3 { margin-bottom: 0.5rem; font-size: 1.4rem; }
+.verdict { display: grid; gap: 1.4rem; border-top: 2px solid var(--rule); padding-top: 1.4rem; }
+.verdict p:not(.row) { display: grid; gap: 0.2rem; max-width: none; }
+.big-read { font-size: clamp(2.4rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+.big-read small { font-size: 0.34em; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-2); }
+.sky .btn.primary:disabled { opacity: 1; background: rgb(255 255 255 / 16%); border-color: transparent; color: var(--ink-2); }
+
+/* Повзунок: рідний елемент, власна шкала. */
+.knob { gap: 0; }
+.knob sub { font-size: 0.75em; }
+.knob input { appearance: none; width: 100%; min-height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+.knob input::-webkit-slider-runnable-track { height: 10px; background: linear-gradient(90deg, #fff var(--p), rgb(255 255 255 / 24%) var(--p)); }
+.knob input::-moz-range-track { height: 10px; background: rgb(255 255 255 / 24%); }
+.knob input::-moz-range-progress { height: 10px; background: #fff; }
+.knob input::-webkit-slider-thumb { appearance: none; width: 14px; height: 32px; margin-top: -11px; border: 0; border-radius: 5px; background: #5b8cff; box-shadow: 0 0 0 3px #fff; }
+.knob input::-moz-range-thumb { width: 14px; height: 32px; border: 0; border-radius: 5px; background: #5b8cff; box-shadow: 0 0 0 3px #fff; }
+@media (forced-colors: active) { .knob input { appearance: auto; } .gauge, .bar-cell { forced-color-adjust: none; } }

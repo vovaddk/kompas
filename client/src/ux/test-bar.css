@@ -1,0 +1,7 @@
+.test-bar { position: fixed; inset: auto 0 calc(var(--nav-h) + env(safe-area-inset-bottom)) 0; z-index: 25; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; justify-content: space-between; padding: 0.85rem var(--pad); background: #1446c8; color: #fff; --key: #fff; --on-key: #12389c; }
+.test-bar p { flex: 1 1 18rem; font-size: 0.98rem; line-height: 1.4; }
+.test-bar .btn.primary { background: #fff; border-color: #fff; color: #12389c; }
+.test-bar :focus-visible { outline-color: #fff; }
+.app { scroll-padding-bottom: 8rem; }
+.main { padding-bottom: 12rem; }
+@media (min-width: 75rem) { .test-bar { inset: auto 0 0 0; padding-inline: max(var(--pad), calc(50% - 43rem)); } }

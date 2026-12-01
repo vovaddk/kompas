@@ -1,0 +1,7 @@
+# HTTPS для власного домену без контейнерів: caddy run --config deploy/Caddyfile
+# Caddy сам отримує сертифікат. Сервер прототипу працює поруч: npm run preview
+{$KOMPAS_DOMAIN:localhost} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3001
+	header Strict-Transport-Security "max-age=31536000"
+}

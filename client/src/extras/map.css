@@ -1,0 +1,117 @@
+/* Мапа: намальоване місто, краплі й картка вибраної точки. */
+.map-box { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; height: 100%;
+  --m-land: #eef2f6; --m-st: #fff; --m-st2: #d7dfea; --m-pk: #d6ead9; --m-wt: #c3dcf6; --m-bl: #e2e8f0; --m-out: #dfe6ee; --m-ink: #10203f; --m-ink2: #4f5d7a; --m-blue: #1650c7; --m-card: #fff; --m-on: #fff; }
+html[data-power='off'] .map-box { --m-land: #0c1429; --m-st: #1c2947; --m-st2: #25345a; --m-pk: #10261f; --m-wt: #10264c; --m-bl: #131d38; --m-out: #080e1e; --m-ink: #f1f4fd; --m-ink2: #a9b5d4; --m-blue: #6a9bff; --m-card: #141d36; --m-on: #08122c; }
+@media (prefers-color-scheme: dark) { .map-box { --m-land: #0c1429; --m-st: #1c2947; --m-st2: #25345a; --m-pk: #10261f; --m-wt: #10264c; --m-bl: #131d38; --m-out: #080e1e; --m-ink: #f1f4fd; --m-ink2: #a9b5d4; --m-blue: #6a9bff; --m-card: #141d36; --m-on: #08122c; } }
+.map { background: var(--m-out); z-index: 0; min-height: 18rem; }
+/* За межами області підкладки немає: поле має колір землі, у який розчиняються краї міста. */
+.map.real { background: var(--m-land); }
+.map-land { fill: var(--m-land); fill-opacity: 1; stroke: var(--m-st2); stroke-width: 3; stroke-opacity: 1; }
+.map-river { fill: none; stroke: var(--m-wt); stroke-width: 8; stroke-opacity: 1; }
+.map-road { fill: none; stroke: var(--m-st); stroke-width: 6; stroke-opacity: 1; }
+.map-road.case { stroke: var(--m-st2); stroke-width: 9; }
+.map-forest { fill: var(--m-pk); fill-opacity: 1; stroke: none; }
+.map-lane { fill: none; stroke: var(--m-st2); stroke-width: 2.5; stroke-opacity: 1; }
+/* Справжнє місто менше за намальоване: навколо нього лишається оглядова підкладка. */
+.map.near:not(.real) :is(.map-road, .map-river, .map-lane, .map-forest) { display: none; }
+.map-city { transition: none !important; }
+.c-land { fill: var(--m-land); }
+.c-block { fill: var(--m-bl); }
+.c-park { fill: var(--m-pk); }
+:is(.c-case, .c-street, .c-river) { fill: none; }
+.c-case { stroke: var(--m-st2); stroke-width: 25; }
+.c-street { stroke: var(--m-st); stroke-width: 20; }
+.c-case.wide { stroke-width: 31; }
+.c-street.wide { stroke-width: 25; }
+.c-river { stroke: var(--m-wt); stroke-width: 46; }
+/* Справжні вулиці міст: ширини в метрах. */
+.o-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.o-water { fill: var(--m-wt); }
+.o-stream { stroke: var(--m-wt); stroke-width: 10; }
+.o-rail { stroke: var(--m-st2); stroke-width: 5; stroke-dasharray: 16 9; stroke-linecap: butt; }
+.o-foot { stroke: var(--m-st); stroke-width: 10; }
+.o-street { stroke: var(--m-st); stroke-width: 13; }
+.o-mid { stroke: var(--m-st); stroke-width: 24; }
+.o-main { stroke: var(--m-st); stroke-width: 34; }
+.o-case { stroke: var(--m-st2); }
+.o-case.o-street { stroke-width: 21; }
+.o-case.o-mid { stroke-width: 34; }
+.o-case.o-main { stroke-width: 46; }
+.o-fade { stop-color: var(--m-land); }
+.map:not(.near) .map-city { opacity: 0; }
+.leaflet-pane svg { max-width: none; }
+.map-pin svg { width: 56px; height: 72px; overflow: visible; }
+.map-pin .tear { fill: var(--m-card); stroke: var(--m-blue); stroke-width: 3.5; }
+.map-pin .gly { fill: none; stroke: var(--m-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.map-pin:hover, .map-pin.active { z-index: 900 !important; }
+.map-pin:is(:hover, .active) .tear { fill: var(--m-blue); stroke: var(--m-card); }
+.map-pin:is(:hover, .active) .gly { stroke: var(--m-on); }
+.map-ring { fill: none; stroke: var(--m-blue); stroke-opacity: 0.45; stroke-width: 1.5; stroke-dasharray: 4 7; }
+.map-ring.first { fill: var(--m-blue); fill-opacity: 0.07; }
+.map-lead { fill: none; stroke: var(--m-blue); stroke-width: 7; stroke-opacity: 1; stroke-linecap: round; stroke-dasharray: 1 13; }
+.map-me { border-radius: 50%; background: #fff; border: 9px solid var(--m-blue); }
+.map-town { width: 7px !important; height: 7px !important; border-radius: 50%; background: var(--m-ink2); }
+.map.near :is(.map-town, .map-label:not(.ring)) { display: none; }
+.leaflet-tooltip.map-label { background: none; border: 0; box-shadow: none; padding: 0; color: var(--m-ink); font: 600 0.75rem var(--font); text-shadow: 0 0 3px var(--m-land), 0 0 3px var(--m-land), 0 0 5px var(--m-land); }
+.leaflet-tooltip.map-label.ring { background: var(--m-card); color: var(--m-ink2); padding: 0.18rem 0.75rem; border-radius: 99px; text-shadow: none; }
+.leaflet-tooltip.map-card { background: var(--m-card); color: var(--m-ink2); border: 0; border-radius: 18px; padding: 0.6rem 1.05rem; font: 500 0.92rem/1.3 var(--font); letter-spacing: -0.012em; box-shadow: 0 10px 18px -4px rgb(16 32 63 / 28%); opacity: 1 !important; white-space: normal; width: max-content; max-width: 15rem; z-index: 5; }
+.map-card span { display: block; }
+.map-card b { display: block; color: var(--m-ink); font-size: 1rem; line-height: 1.2; }
+.leaflet-tooltip:is(.map-label, .map-card)::before { display: none; }
+.leaflet-container { font: inherit; }
+.leaflet-touch .leaflet-bar, .leaflet-bar { border: 0; border-radius: 17px; overflow: hidden; box-shadow: 0 14px 30px -14px rgb(16 32 63 / 50%); }
+.leaflet-bar a, .leaflet-bar a:focus { width: 48px !important; height: 48px !important; line-height: 48px !important; background: var(--m-card); color: var(--m-ink); border-color: var(--m-st2); }
+.leaflet-bar a:focus-visible { outline: 3px solid var(--m-blue); outline-offset: -4px; }
+.leaflet-bar a:hover { background: var(--m-land); color: var(--m-ink); }
+.leaflet-bar a.leaflet-disabled { background: var(--m-bl); color: var(--m-ink2); }
+/* Липкий низ: підпис і атрибуція видимі, навіть коли мапа сягає нижче за екран. */
+.map-box > :is(.map, .map-note) { grid-area: 1 / 1; }
+.map-note { position: sticky; z-index: 1; place-self: end center; bottom: 0.6rem; margin: 0 0 0.6rem; max-width: none; background: var(--m-card); color: var(--m-ink2); padding: 0.15rem 0.9rem; font-size: 0.75rem; border-radius: 99px; white-space: nowrap; }
+.map.near + .osm .n-far, .map:not(.near) + .osm .n-osm { display: none; }
+.map-note a { display: inline-block; padding-block: 0.28rem; color: inherit; outline-color: var(--m-blue); }
+.map-card .map-demo { padding: 0 0.4em; border: 1px solid; border-radius: 6px; color: var(--m-ink2); font: 500 0.75rem/1.4 var(--font); white-space: nowrap; }
+@media (max-width: 74.99rem) { .map-note { position: absolute; left: 50%; margin: 0; bottom: auto; top: 21.1rem; translate: -50% -100%; width: max-content; max-width: calc(100% - 1rem); white-space: normal; text-align: center; } .leaflet-top.leaflet-right { top: 8.9rem; } .map-pin svg { scale: 0.76; transform-origin: 50% 85%; } .leaflet-tooltip.map-card { max-width: 12.5rem; padding: 0.45rem 0.8rem; font-size: 0.85rem; } .map-card b { font-size: 0.92rem; } .map-card span { display: none; } }
+@media (min-width: 75rem) { .leaflet-top.leaflet-right { top: 5.5rem; right: 0.6rem; } }
+/* «Карта»: області України, відкриті міста світліші й обведені синім. */
+.ua-ob { fill: var(--m-land); fill-opacity: 1; stroke: var(--m-ink2); stroke-width: 1; stroke-opacity: 0.45; }
+.ua-ob.open { fill: color-mix(in srgb, var(--m-blue) 16%, var(--m-land)); stroke: var(--m-blue); stroke-width: 2; stroke-opacity: 1; }
+.map.ua .map-pin svg { scale: 0.76; transform-origin: 50% 85%; }
+.map.ua .map-pin.down svg { transform-origin: 50% 3%; }
+.ua-off { display: grid; place-items: center; }
+.ua-off::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--m-card); border: 2px solid var(--m-ink2); }
+.leaflet-tooltip.map-label.off { color: var(--m-ink2); font-weight: 450; text-shadow: none; opacity: 1 !important; }
+.map.ua:not(.names) .map-label.off { display: none; }
+.leaflet-tooltip.map-label.ua-on { background: var(--m-card); color: var(--m-ink); padding: 0.15rem 0.7rem; border-radius: 99px; text-shadow: none; font-size: 0.85rem; box-shadow: 0 6px 14px -6px rgb(16 32 63 / 40%); z-index: 2; }
+/* Картка стану на мапі: той самий плакат у малому розмірі. */
+.now-c { display: grid; gap: 0.15rem; padding: 1.5rem 1.6rem 1.2rem; background: #ffb81f; color: #0b1020; box-shadow: var(--c-sh, none); --n-on: rgb(11 16 32 / 12%); --n-out: #0b1020; --n-may: repeating-linear-gradient(90deg, #0b1020 0 3px, transparent 3px 7px); }
+.now-c[data-state='maybe'] { background: #ffe3a3; --n-on: #ffb81f; }
+.now-c[data-state='off'] { background: #0a0e1c; color: #f5f7ff; --n-on: #ffb81f; --n-out: rgb(255 255 255 / 16%); --n-may: repeating-linear-gradient(90deg, #ffb81f 0 3px, transparent 3px 7px); box-shadow: 0 0 0 1px rgb(255 255 255 / 22%), var(--c-sh, 0 0); }
+.now-c[data-state='none'] { background: #0b3d91; color: #fff; }
+.now-c .prov { --ink-2: currentColor; --control: currentColor; color: inherit; padding-top: 0.6rem; font-size: 0.82rem; }
+.now-c strong { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
+.now-c .n { font-weight: 300; font-size: 3.65rem; letter-spacing: -0.065em; line-height: 1; white-space: nowrap; margin-top: 0.5rem; }
+.now-c .n small { font-size: 0.34em; font-weight: 500; letter-spacing: -0.02em; margin-inline: 0.12em 0.5em; }
+.now-bar { position: relative; display: flex; gap: 2px; height: 2rem; margin-top: 1rem; }
+.now-bar i { flex: 1 1 0; background: var(--n-on); }
+.now-bar i[data-k='outage'] { background: var(--n-out); }
+.now-bar i[data-k='possible'] { background: var(--n-may); }
+.now-bar b { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: #d4261f; }
+.now-hr { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 500; }
+/* Головна: картка стану з'являється, коли плакат сховався. */
+.stage.home .now-c.follow { opacity: 0; visibility: hidden; position: absolute; }
+.stage.home.mini .now-c.follow { opacity: 1; visibility: visible; }
+@media (min-width: 75rem) {
+  .stage.home .stage-left { position: relative; }
+  .stage.home .now-c.follow { inset: 0 0 auto; }
+  .stage.home.mini .stage-left > .results { translate: 0 calc(var(--now-h, 17rem) + 0.95rem); }
+  .stage.home .stage-left { padding-bottom: calc(var(--now-h, 17rem) + 0.95rem); }
+}
+@media (max-width: 74.99rem) {
+  .stage.has-map .now-c:not(.follow) { margin: 0.8rem var(--pad) 0; }
+  .stage.home .now-c.follow { position: fixed; z-index: 19; inset: calc(var(--top-h) + env(safe-area-inset-top)) 0 auto; grid-template-columns: auto 1fr; align-items: baseline; padding: 0.65rem var(--pad); box-shadow: 0 10px 24px -12px rgb(11 16 32 / 50%); }
+  .now-c.follow strong { font-size: 1.5rem; }
+  .now-c.follow .n { font-size: 1.75rem; margin: 0; text-align: end; }
+  .now-c.follow .n small { font-size: 0.5em; margin-inline-end: 0.25em; }
+  .now-c.follow > :is(.small, .now-bar, .now-hr) { display: none; }
+}
+

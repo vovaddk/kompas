@@ -1,0 +1,32 @@
+/* «Мінімум»: чорне поле й текст. Аркуш живе лише разом зі сторінкою (див. Minimum.tsx), тому й змінює каркас напряму. */
+html:root {
+  color-scheme: dark;
+  --paper: #000;
+  --ink: #fff;
+  --ink-2: #c4c4c4;
+  --link: #fff;
+  --focus: #fff;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  background: #000;
+}
+html:root body { background: #000; color: #fff; font-family: var(--font); letter-spacing: normal; }
+html:root :is(*, ::before, ::after) { animation: none !important; transition: none !important; }
+/* Смуга стану й меню мають піктограми. Вихід і стан черги є на самій сторінці. */
+.app > .hd { display: none; }
+.app { padding-bottom: env(safe-area-inset-bottom); padding-top: env(safe-area-inset-top); }
+.main > .mn { max-width: 40rem; }
+.mn { display: grid; gap: 1.5rem; align-content: start; padding-top: 0.5rem; }
+.mn h1 { font-size: 1.3rem; letter-spacing: normal; line-height: 1.3; }
+.mn h2 { font-size: 1.1rem; letter-spacing: normal; line-height: 1.3; margin-bottom: 0.5rem; }
+.mn section { border-top: 2px solid #fff; padding-top: 0.75rem; }
+.mn .say { font-size: 2.2rem; font-weight: 800; line-height: 1.1; }
+.mn .at { font-size: 1.2rem; }
+.mn .dim { color: #c4c4c4; font-size: 0.92rem; }
+.mn li { padding-block: 0.4rem; border-bottom: 1px solid #555; overflow-wrap: anywhere; }
+.mn li:last-child { border-bottom: 0; }
+.mn :is(a, button), .foot a { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 0.6rem; min-height: 2.75rem; min-width: 2.75rem; color: #fff; }
+.mn button { padding: 0 1rem; background: #000; border: 2px solid #fff; border-radius: 0; font-weight: 600; cursor: pointer; }
+.mn button:disabled { color: #c4c4c4; border-color: #777; cursor: default; }
+.mn .tel a { display: flex; flex-wrap: nowrap; }
+.mn .tel b { min-width: 2.6rem; }
+.mn nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
