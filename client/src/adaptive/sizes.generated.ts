@@ -2,50 +2,50 @@
 // Розміри після brotli. url — для перевірки cᵢ(t) у Cache API.
 export const SIZES: Record<string, { bytes: number; url?: string }> = {
   "shell-html": {
-    "bytes": 473
+    "bytes": 480
   },
   "core-css": {
-    "bytes": 9160,
+    "bytes": 9395,
     "url": "/assets/index.css"
   },
   "core-js": {
-    "bytes": 32552,
+    "bytes": 32490,
     "url": "/assets/index.js"
   },
   "page-home": {
-    "bytes": 6497,
+    "bytes": 7138,
     "url": "/assets/Home.js"
   },
   "page-outage": {
-    "bytes": 7733,
+    "bytes": 8352,
     "url": "/assets/Outage.js"
   },
   "page-points": {
-    "bytes": 5944,
+    "bytes": 6932,
     "url": "/assets/Points.js"
   },
   "page-medical": {
-    "bytes": 5987,
+    "bytes": 6977,
     "url": "/assets/Medical.js"
   },
   "page-help": {
-    "bytes": 8514,
+    "bytes": 9293,
     "url": "/assets/Help.js"
   },
   "page-appeal": {
-    "bytes": 6118,
+    "bytes": 6142,
     "url": "/assets/Appeal.js"
   },
   "page-status": {
-    "bytes": 4598,
+    "bytes": 4608,
     "url": "/assets/Appeals.js"
   },
   "page-reference": {
-    "bytes": 1737,
+    "bytes": 1738,
     "url": "/assets/Reference.js"
   },
   "full-css": {
-    "bytes": 650,
+    "bytes": 940,
     "url": "/assets/full-style.css"
   },
   "font": {
@@ -53,7 +53,7 @@ export const SIZES: Record<string, { bytes: number; url?: string }> = {
     "url": "/assets/geologica-poster.woff2"
   },
   "home-extras": {
-    "bytes": 933,
+    "bytes": 936,
     "url": "/assets/HomeExtras.js"
   },
   "day-scale": {
@@ -61,19 +61,19 @@ export const SIZES: Record<string, { bytes: number; url?: string }> = {
     "url": "/assets/DayScale.js"
   },
   "form-extras": {
-    "bytes": 1861,
+    "bytes": 1860,
     "url": "/assets/FormExtras.js"
   },
   "reference-extras": {
-    "bytes": 1102,
+    "bytes": 1104,
     "url": "/assets/ReferenceExtras.js"
   },
   "map-js": {
-    "bytes": 197348,
+    "bytes": 198329,
     "url": "/assets/MapView.js"
   },
   "map-css": {
-    "bytes": 4408,
+    "bytes": 4479,
     "url": "/assets/MapView.css"
   },
   "photos": {

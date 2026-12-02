@@ -1,8 +1,6 @@
 /* Смуги доби. Працюють і тоді, коли користувач увімкнув їх сам у легкому режимі: без руху. */
 :is(.strip, .legend) { --st-on: var(--sun); --st-out: var(--dark-cell); --st-ink: #fff; }
-.power[data-state='on'] .strip { --st-on: transparent; --st-out: #0b1020; --st-ink: #ffb81f; }
-.power[data-state='maybe'] .strip { --st-on: #ffb81f; --st-out: #0b1020; --st-ink: #fff; }
-.power[data-state='off'] .strip { --st-on: #ffb81f; --st-out: #0b1020; --st-ink: #fff; }
+.power .strip { --st-on: transparent; --st-out: var(--ink); --st-ink: var(--on-key); }
 .strip { display: grid; grid-template-columns: minmax(0, 1fr); }
 .strip-row { position: relative; display: flex; height: 5rem; border-bottom: 2px solid var(--rule); }
 .strip-row i { flex: 1 1 0; min-width: 0; display: grid; align-content: end; container-type: inline-size; font-style: normal; font-size: 0.95rem; font-weight: 700; line-height: 1.15; padding: 0 0 0.5rem 0.5rem; border-inline-start: 1px solid var(--line); }
@@ -20,16 +18,17 @@
 .strip-axis { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); padding-top: 0.45rem; font-size: 0.9rem; font-weight: 500; }
 .strip-axis em { font-style: normal; }
 @media (max-width: 45.99rem) { .strip-axis { grid-template-columns: repeat(4, minmax(0, 1fr)); } .strip-axis span:nth-child(even) { display: none; } }
-/* На плакаті смуга стає штрихкодом доби: двадцять чотири стовпчики між лініями сітки. */
-.power .strip-row { height: 5.65rem; border: 0; }
-.power .strip-row::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 24)), repeating-linear-gradient(90deg, var(--f) 0 1px, transparent 1px calc(100% / 24)); }
-.power .strip-row i { border: 0; padding: 0; }
+/* На небі смуга доби м'яка: відключення — заокруглені стовпчики на склі, решта — прозора. */
+.power .strip-row { height: 5rem; border: 0; align-items: end; gap: 3px; }
+.power .strip-row i { border: 0; padding: 0; height: 100%; border-radius: 10px; }
 .power .strip-row i span { display: none; }
-.power[data-state='off'] .strip-row { align-items: end; }
-.power[data-state='off'] .strip-row i { height: 100%; }
-.power[data-state='off'] .strip-row i[data-k='outage'] { height: 10px; background: #f5f7ff; opacity: 0.55; }
-.power[data-state='off'] .strip-row i[data-k='possible'] { background: repeating-linear-gradient(90deg, #ffb81f 0 4px, transparent 4px 10px); }
-@media (min-width: 60rem) { .power .strip-row { height: 8.8rem; } }
+.power .strip-row i[data-k='outage'] { opacity: 0.85; }
+.power .strip-row i[data-k='possible'] { height: 62%; opacity: 0.85; background: repeating-linear-gradient(135deg, var(--ink) 0 4px, transparent 4px 9px); box-shadow: 0 0 0 1.5px var(--ink) inset; }
+.power .strip-row i[data-k='on'] { background: none; border-bottom: 2px solid var(--line); border-radius: 0; height: 0; }
+.power .strip-now { width: 2px; margin-left: -1px; background: var(--ink); top: -1.3rem; border-radius: 2px; }
+.power .strip-now span { background: var(--key); color: var(--on-key); border-radius: 99px; padding: 0.3rem 0.7rem; }
+.power .strip-axis { color: var(--ink-2); }
+@media (min-width: 60rem) { .power .strip-row { height: 7.2rem; } }
 
 .days { display: grid; border-top: 2px solid var(--rule); }
 .day { display: grid; gap: 0.7rem; padding: 1.4rem 0 1.2rem; border-bottom: 2px solid var(--line); }

@@ -73,8 +73,49 @@ type Props = {
   fallback?: { title: string; text: string };
 };
 
+/** Зорі сталі: обчислюються один раз за формулою, а не випадково при кожному малюванні. */
+const STARS = Array.from({ length: 110 }, (_, i) => {
+  const q = (n: number) => {
+    const t = Math.sin((i + 1) * n) * 43758.5453;
+    return t - Math.floor(t);
+  };
+  return { x: Math.round(q(12.9898) * 1440), y: Math.round(q(78.233) * 560), r: 0.6 + q(3.7) * 1.1, o: 0.3 + q(5.1) * 0.6 };
+});
+
 /**
- * Плакат: колір поля каже стан ще до читання, шапка застосунку підхоплює його.
+ * Небо за вікном: сонце вдень, низьке сонце в сутінках, місяць і зорі вночі, пагорби внизу. Лише прикраса.
+ * Світило — окремий квадрат біля верхнього краю: сяйво гасне до нуля на межі квадрата й не обрізається прямою лінією.
+ */
+function SkyArt({ state }: { state: PowerState }) {
+  const night = state === 'off';
+  const disk = state === 'on' ? 30 : state === 'maybe' ? 26 : night ? 22 : 0;
+  return (
+    <>
+      <svg class="sky-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        {night && STARS.map((x, i) => <circle key={i} cx={x.x} cy={x.y} r={x.r.toFixed(2)} fill="#fff" opacity={x.o.toFixed(2)} />)}
+        <path class="h1" d="M0 690C200 640 330 700 520 668S840 610 1040 650s280 40 400 0V900H0z" />
+        <path class="h2" d="M0 760c160-40 300 20 470-6s270-80 450-40 340 60 520 10v180H0z" />
+        <path class="h3" d="M0 830c220-50 380 10 610-14s420-60 830 0v90H0z" />
+      </svg>
+      {disk > 0 && (
+        <svg class="sky-orb" data-k={state} viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="sky-glow">
+              <stop offset="0" stop-color={night ? '#e8eeff' : '#fffbe8'} />
+              <stop offset="0.3" stop-color={night ? '#b9c8f5' : '#ffe9a8'} stop-opacity={night ? 0.4 : 0.85} />
+              <stop offset="1" stop-color={night ? '#8ea6ea' : '#ffe9a8'} stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle r="100" fill="url(#sky-glow)" />
+          <circle r={disk} fill={night ? '#edf1ff' : state === 'maybe' ? '#ffe2b0' : '#fffdf4'} />
+        </svg>
+      )}
+    </>
+  );
+}
+
+/**
+ * Небо («Атмосфера»): колір і світло неба кажуть стан ще до читання, шапка застосунку підхоплює верхній колір.
  * Каркас один для всіх станів: заголовок не перемонтовується, місце під відповідь і смугу доби зарезервоване.
  */
 export function PowerPanel({ schedule, loading, strip: Strip, noStrip, list, head, before, after, foot, children, fallback, fetchedAt }: Props) {
@@ -90,6 +131,7 @@ export function PowerPanel({ schedule, loading, strip: Strip, noStrip, list, hea
   const kind = a?.state === 'off' ? 'two' : a?.state === 'maybe' || (schedule && !a) ? 'long' : pick ? 'pick' : '';
   return (
     <div class="power sky" data-state={state} data-stale={stale ? '' : undefined} aria-busy={loading && !a ? 'true' : undefined}>
+      <SkyArt state={state} />
       {head}
       {before}
       <H class={`power-title ${kind}`} tabIndex={head ? undefined : -1}>

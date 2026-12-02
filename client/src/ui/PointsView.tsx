@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import type { LatLng, OutageSchedule, Point, PointService, PointsPage, PointType } from '../../../server/src/contract.ts';
+import { OPEN_CITIES } from '../core/cities.ts';
 import { POINT_TYPE, SERVICE } from '../core/content.ts';
 import { fromHere, isWhole, setUrl, type SetId } from '../core/directory.ts';
 import { useExtra } from '../core/extras.ts';
@@ -46,6 +47,17 @@ export function PointsView(p: Props) {
   const slot = useMapSlot(rich ? map.status : 'off');
   const hasMap = slot.show;
   const [active, setActive] = useState<string | null>(null);
+  // Де шукати: біля адреси, уся Україна (як на «Карті») або одне з відкритих міст.
+  const [where, setWhere] = useState<'near' | 'ua' | string>('near');
+  const [closed, setClosed] = useState<string | null>(null);
+  const scope = where === 'near' && !near ? 'ua' : where;
+  const town = scope !== 'near' && scope !== 'ua' ? OPEN_CITIES.find((c) => c.name === scope) : undefined;
+  const go = (next: string) => {
+    setWhere(next);
+    setShown(PAGE);
+    setActive(null);
+    setClosed(null);
+  };
 
   const locate = () => {
     if (!('geolocation' in navigator)) return setGeoState('denied');
@@ -55,6 +67,7 @@ export function PointsView(p: Props) {
         // Округлення до ~100 м: точнішої позиції для сортування не потрібно.
         setGeo({ lat: Math.round(pos.coords.latitude * 1000) / 1000, lng: Math.round(pos.coords.longitude * 1000) / 1000 });
         setGeoState('idle');
+        setWhere('near');
       },
       () => setGeoState('denied'),
       // У полегшених режимах достатньо грубої позиції без GPS.
@@ -90,7 +103,10 @@ export function PointsView(p: Props) {
   const state = (x: Partial<Point>) => openState(x.hours, x.is24x7, filterAt.current);
   // Ключ зі списку, а не з хвилини: масив міняється лише тоді, коли хтось справді відчинився чи зачинився.
   const openIds = openNow ? fits.filter((x) => state(x)?.open).map((x) => x.id).join() : null;
-  const items = useMemo(() => (openIds === null ? fits : fits.filter((x) => openIds.split(',').includes(x.id ?? ''))), [fits, openIds]);
+  const items = useMemo(
+    () => (openIds === null ? fits : fits.filter((x) => openIds.split(',').includes(x.id ?? ''))).filter((x) => !town || x.settlement === town.name),
+    [fits, openIds, town?.name],
+  );
   // Сталий масив: інакше мапа перемальовувалася б від кожного наведення.
   const pins = useMemo(() => items.slice(0, PINS), [items]);
   const unknown = openNow ? fits.filter((x) => !state(x)).length : 0;
@@ -99,7 +115,7 @@ export function PointsView(p: Props) {
   const card = hasMap && full && rich && !!s.queue && !p.top;
   const outage = useData<OutageSchedule>(card ? `/api/outages?queue=${encodeURIComponent(s.queue!)}` : null, { poll: true });
   const now = useKept(`${s.queue}`, outage);
-  const pick = items.some((x) => x.id === active) ? active : near && hasMap ? (items[0]?.id ?? null) : null;
+  const pick = items.some((x) => x.id === active) ? active : near && hasMap && scope === 'near' ? (items[0]?.id ?? null) : null;
   // Точка, вибрана на мапі, мусить бути й у списку.
   const pickOnMap = (id: string) => {
     setActive(id);
@@ -116,7 +132,13 @@ export function PointsView(p: Props) {
       {hasMap && (
         <div class="map-slot">
           {map.status === 'ready' && rich ? (
-            <map.mod.default points={pins} center={near} height="var(--map-h)" label="Мапа пунктів" active={pick} onPick={pickOnMap} />
+            scope === 'near' ? (
+              <map.mod.default points={pins} center={near} height="var(--map-h)" label="Мапа пунктів" active={pick} onPick={pickOnMap} />
+            ) : town ? (
+              <map.mod.default key={town.id} points={pins} region focus={town} height="var(--map-h)" label={`Мапа пунктів, ${town.name}`} active={pick} onPick={pickOnMap} />
+            ) : (
+              <map.mod.UkraineMap height="var(--map-h)" onCity={(id) => go(OPEN_CITIES.find((c) => c.id === id)!.name)} onClosed={setClosed} />
+            )
           ) : (
             <MapHold status={rich ? map.status : 'off'} offline={r.mode === 'offline'} />
           )}
@@ -143,7 +165,7 @@ export function PointsView(p: Props) {
         <div class="stage-left">
           {picking && (
             <section class="fcard panel" aria-label="Вибір адреси">
-              <AddressPicker onDone={() => { setPicking(false); setGeo(null); }} />
+              <AddressPicker onDone={() => { setPicking(false); setGeo(null); go('near'); }} />
             </section>
           )}
           {card &&
@@ -179,8 +201,16 @@ export function PointsView(p: Props) {
                   <Icon name="locate" /> {geoState === 'asking' ? 'Визначаємо…' : 'Моє місце'}
                 </button>
               </div>
+              <div class="field town">
+                <label for="pts-where">Де шукати</label>
+                <select id="pts-where" class="input" value={scope} onChange={(e) => go(e.currentTarget.value)}>
+                  {near && <option value="near">Біля {geo ? 'вашого місця' : 'вашої адреси'}</option>}
+                  <option value="ua">Уся Україна</option>
+                  {OPEN_CITIES.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
+                </select>
+              </div>
               <p class="small muted" role="status">
-                {openNow && data && `Працює зараз: ${items.length}.${unknown ? ` З невідомими годинами сховано: ${unknown}.` : ''}`}
+                {closed ? <><b>{closed}</b> ще не відкрито: для цього міста немає вулиць і демо-пунктів.</> : openNow && data && `Працює зараз: ${items.length}.${unknown ? ` З невідомими годинами сховано: ${unknown}.` : ''}`}
               </p>
             </search>
             {type === 'shelter' && <Note kind="info" icon="shield">«Компас» не оголошує тривог: слухайте сирену й офіційні канали. Укриття тут вигадані.</Note>}

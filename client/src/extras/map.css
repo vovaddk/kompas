@@ -83,19 +83,21 @@ html[data-power='off'] .map-box { --m-land: #0c1429; --m-st: #1c2947; --m-st2: #
 .map.ua:not(.names) .map-label.off { display: none; }
 .leaflet-tooltip.map-label.ua-on { background: var(--m-card); color: var(--m-ink); padding: 0.15rem 0.7rem; border-radius: 99px; text-shadow: none; font-size: 0.85rem; box-shadow: 0 6px 14px -6px rgb(16 32 63 / 40%); z-index: 2; }
 /* Картка стану на мапі: той самий плакат у малому розмірі. */
-.now-c { display: grid; gap: 0.15rem; padding: 1.5rem 1.6rem 1.2rem; background: #ffb81f; color: #0b1020; box-shadow: var(--c-sh, none); --n-on: rgb(11 16 32 / 12%); --n-out: #0b1020; --n-may: repeating-linear-gradient(90deg, #0b1020 0 3px, transparent 3px 7px); }
-.now-c[data-state='maybe'] { background: #ffe3a3; --n-on: #ffb81f; }
-.now-c[data-state='off'] { background: #0a0e1c; color: #f5f7ff; --n-on: #ffb81f; --n-out: rgb(255 255 255 / 16%); --n-may: repeating-linear-gradient(90deg, #ffb81f 0 3px, transparent 3px 7px); box-shadow: 0 0 0 1px rgb(255 255 255 / 22%), var(--c-sh, 0 0); }
-.now-c[data-state='none'] { background: #0b3d91; color: #fff; }
+/* Картка стану — той самий клаптик неба, що й поле на головній. */
+.now-c:not(.follow) { border-radius: 26px; }
+.now-c { display: grid; gap: 0.15rem; padding: 1.5rem 1.6rem 1.2rem; background: linear-gradient(180deg, #7db9f2 0, #b9dbf9 45%, #fff3d6 100%); color: #0b2146; box-shadow: var(--c-sh, none); --n-on: rgb(11 33 70 / 12%); --n-out: #0b2146; --n-may: repeating-linear-gradient(135deg, #0b2146 0 3px, transparent 3px 7px); --n-now: #0b2146; }
+.now-c[data-state='maybe'] { background: linear-gradient(180deg, #a3b6e6 0, #d2cdec 50%, #ffd9a6 100%); }
+.now-c[data-state='off'] { background: linear-gradient(180deg, #040a1f 0, #0a1842 55%, #1c2c68 100%); color: #f3f6ff; --n-on: rgb(255 255 255 / 12%); --n-out: rgb(243 246 255 / 80%); --n-may: repeating-linear-gradient(135deg, rgb(243 246 255 / 80%) 0 3px, transparent 3px 7px); --n-now: #f3f6ff; box-shadow: 0 0 0 1px rgb(190 208 255 / 24%), var(--c-sh, 0 0); }
+.now-c[data-state='none'] { background: linear-gradient(180deg, #0b3d91 0, #1a54b5 100%); color: #fff; }
 .now-c .prov { --ink-2: currentColor; --control: currentColor; color: inherit; padding-top: 0.6rem; font-size: 0.82rem; }
-.now-c strong { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
-.now-c .n { font-weight: 300; font-size: 3.65rem; letter-spacing: -0.065em; line-height: 1; white-space: nowrap; margin-top: 0.5rem; }
+.now-c strong { font-size: 2rem; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+.now-c .n { font-weight: 200; font-size: 3.65rem; letter-spacing: -0.065em; line-height: 1; white-space: nowrap; margin-top: 0.5rem; }
 .now-c .n small { font-size: 0.34em; font-weight: 500; letter-spacing: -0.02em; margin-inline: 0.12em 0.5em; }
 .now-bar { position: relative; display: flex; gap: 2px; height: 2rem; margin-top: 1rem; }
-.now-bar i { flex: 1 1 0; background: var(--n-on); }
+.now-bar i { flex: 1 1 0; background: var(--n-on); border-radius: 6px; }
 .now-bar i[data-k='outage'] { background: var(--n-out); }
 .now-bar i[data-k='possible'] { background: var(--n-may); }
-.now-bar b { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: #d4261f; }
+.now-bar b { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--n-now); }
 .now-hr { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 500; }
 /* Головна: картка стану з'являється, коли плакат сховався. */
 .stage.home .now-c.follow { opacity: 0; visibility: hidden; position: absolute; }

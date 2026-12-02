@@ -74,13 +74,21 @@
     --sheet: 0 0 0 1px rgb(255 255 255 / 8%), 0 24px 48px -20px #000;
   }
 }
-/* Кольорове поле: компоненти всередині перефарбовуються лише змінними. `.hd`: смуга стану й шапка, вони належать полю сторінки. */
+/*
+ * Поле стану — небо за вікном («Атмосфера»): день, коли світло є, сутінки для можливого, ніч, коли світла немає.
+ * `--f` — верхній колір неба: ним залиті смуга стану й шапка (`.hd`), тож шва між ними й полем немає. `--sky` — саме небо.
+ * Компоненти всередині перефарбовуються лише змінними.
+ */
 .hd { --f: var(--paper); background: var(--f); color: var(--ink); }
 :is(.sky, html[data-power] .hd) {
-  --f: #0a0e1c;
+  --f: #040a1f;
+  --sky: linear-gradient(180deg, #040a1f 0, #0a1842 40%, #1c2c68 74%, #2f336e 100%);
+  --glass: rgb(120 145 215 / 16%);
+  --edge: rgb(190 208 255 / 24%);
+  --hill: #16245a; --hill-2: #0c1744; --hill-3: #060e2c;
   --paper: var(--f);
-  --ink: #f5f7ff;
-  --ink-2: #ccd3e4;
+  --ink: #f3f6ff;
+  --ink-2: #b9c6ea;
   --surface: rgb(255 255 255 / 8%);
   --raised: transparent;
   --sunken: rgb(255 255 255 / 15%);
@@ -94,17 +102,18 @@
   --wait: #ffc49b; --wait-soft: rgb(255 196 155 / 18%);
   --err: #ffb3ae; --err-soft: rgb(255 179 174 / 18%);
   --off: #dde3f0; --off-soft: rgb(255 255 255 / 15%);
-  --key: #f5f7ff; --on-key: #0a0e1c;
+  --key: #f3f6ff; --on-key: #0a1638;
   background: var(--f);
   color: var(--ink);
 }
-:is(.sky:is(.blue, [data-state='none']), html[data-power='none'] .hd) { --f: #0b3d91; --ink-2: #dbe5ff; --key: #fff; --on-key: #0b3d91; --ok: #0b6137; --ok-soft: #fff; --wait: #8a3d0b; --wait-soft: #fff; --err: #a81520; --err-soft: #fff; --off: #0b1020; --off-soft: #fff; }
+:is(.sky:is(.blue, [data-state='none']), html[data-power='none'] .hd) { --f: #0b3d91; --sky: linear-gradient(180deg, #0b3d91 0, #1a54b5 70%, #2d68c8 100%); --glass: rgb(255 255 255 / 12%); --edge: rgb(255 255 255 / 30%); --ink-2: #dbe5ff; --key: #fff; --on-key: #0b3d91; --ok: #0b6137; --ok-soft: #fff; --wait: #8a3d0b; --wait-soft: #fff; --err: #a81520; --err-soft: #fff; --off: #0b1020; --off-soft: #fff; }
 html[data-power='none'] .hd { --err: #ffb3ae; }
-/* Світло є: поле бурштинове, фарба чорна. */
-:is(.sky:is([data-state='on'], [data-state='maybe']), html:is([data-power='on'], [data-power='maybe']) .hd) { --f: #ffb81f; --ink: #0b1020; --ink-2: #3d2f07; --surface: rgb(11 16 32 / 7%); --sunken: rgb(11 16 32 / 14%); --line: rgb(11 16 32 / 22%); --rule: #0b1020; --control: rgb(11 16 32 / 66%); --link: #0b1020; --blue-soft: rgb(11 16 32 / 10%); --focus: #0b1020; --wait: #6b2c02; --err: #8a0d16; --off-soft: rgb(11 16 32 / 11%); --off: #0b1020; --key: #0b1020; --on-key: #ffb81f; }
-:is(.sky[data-state='maybe'], html[data-power='maybe'] .hd) { --f: #ffe3a3; --on-key: #ffe3a3; }
+/* Світло є: денне небо від блакиті до теплого обрію, фарба темно-синя. */
+:is(.sky:is([data-state='on'], [data-state='maybe']), html:is([data-power='on'], [data-power='maybe']) .hd) { --f: #7db9f2; --sky: linear-gradient(180deg, #7db9f2 0, #a9d3f8 30%, #dcecfb 58%, #fff3d6 82%, #ffe4b0 100%); --glass: rgb(255 255 255 / 42%); --edge: rgb(255 255 255 / 75%); --hill: #8fb8e6; --hill-2: #6d9fd8; --hill-3: #4f86c6; --ink: #0b2146; --ink-2: #243c66; --surface: rgb(11 33 70 / 7%); --sunken: rgb(11 33 70 / 12%); --line: rgb(11 33 70 / 18%); --rule: #0b2146; --control: rgb(11 33 70 / 66%); --link: #0b2146; --blue-soft: rgb(11 33 70 / 10%); --focus: #0b2146; --wait: #6b2c02; --err: #8a0d16; --off-soft: rgb(11 33 70 / 10%); --off: #0b2146; --key: #0b2146; --on-key: #fff; }
+/* Можливе відключення: сутінки, сонце низько. */
+:is(.sky[data-state='maybe'], html[data-power='maybe'] .hd) { --f: #a3b6e6; --sky: linear-gradient(180deg, #a3b6e6 0, #c6c8ec 34%, #efd0d0 66%, #ffd9a6 100%); --hill: #a98fb8; --hill-2: #8a74a6; --hill-3: #6b5a92; }
 /* Графік ще в дорозі: поле нейтральне й нічого не стверджує. */
-:is(.sky[data-state='wait'], html[data-power='wait'] .hd) { --f: #2b3450; }
+:is(.sky[data-state='wait'], html[data-power='wait'] .hd) { --f: #2b3450; --sky: linear-gradient(180deg, #2b3450 0, #3a4566 100%); }
 @media (prefers-color-scheme: dark) { :is(.panel.sky, .phones.sky, .ticket.sky):not(.blue) { --f: #1a2443; } }
 
 *, ::before, ::after { box-sizing: border-box; }
@@ -327,59 +336,66 @@ textarea.input { min-height: 9.5rem; resize: vertical; }
   .cols.form-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4.5rem; align-items: start; }
 }
 
-/* --- Поле стану: плакат --- */
-.power { position: relative; isolation: isolate; padding-bottom: 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; --cols: 4; }
-/* Сітка плаката видно на всьому полі, разом із шапкою. */
-.power::before { content: ''; pointer-events: none; position: absolute; z-index: -1; inset: -9rem var(--gut) 0; border-inline-end: 1px solid var(--line); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--cols))); }
-.power-title { font-size: 20.4vw; font-weight: 800; line-height: 0.9; letter-spacing: -0.062em; padding: 0.6rem 0 0.8rem; margin-inline-start: -0.04em; min-height: 1.1em; text-wrap: initial; }
-.power-title.two { min-height: 1.9em; }
-.power-title.long { font-size: 13.4vw; min-height: 1.9em; }
-.power-title.pick { text-wrap: balance; font-size: clamp(3.2rem, 14.4vw, 8.4rem); max-width: 10ch; }
-.power-kicker { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; min-height: 2.75rem; }
+/* --- Поле стану: небо («Атмосфера») --- */
+.power { position: relative; isolation: isolate; overflow: hidden; padding-bottom: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; text-align: center; }
+.power.sky { background: var(--sky, var(--f)); }
+/* Сонце, місяць, зорі й пагорби: лише в повному оформленні (full.css), тут місця не займають. */
+.sky-art, .sky-orb { display: none; }
+.power > :not(.sky-art, .sky-orb) { width: 100%; }
+.power > .panel, .power > .note { text-align: start; max-width: 46rem; }
+.power-title { font-size: clamp(2.5rem, 11vw, 3.4rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; padding: 2.2rem 0 0.2rem; min-height: 1.1em; text-wrap: balance; }
+.power-title br { display: none; }
+.power-title.long { font-size: clamp(2.2rem, 9vw, 3rem); }
+.power-title.pick { font-size: clamp(2.5rem, 11vw, 4.6rem); max-width: 12ch; margin-inline: auto; }
+.power-kicker { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; justify-content: center; min-height: 2.75rem; padding-top: 0.6rem; }
 .power-kicker h1 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
 .power-kicker .btn.quiet { padding-inline: 0; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .power-kicker .btn.quiet:hover { background: none; text-decoration-thickness: 2px; }
-.cnt { display: grid; gap: 0.2rem; padding-bottom: 1.4rem; min-height: max(15rem, calc(8.2rem + 27.5vw)); align-content: space-between; }
 /* Висота відповіді відома наперед: кнопки не рухаються, коли приходить графік. */
-.cnt:has(.k.o) { min-height: calc(16.5rem + 27.5vw); }
+.cnt { display: flex; flex-direction: column; align-items: center; padding-bottom: 1.2rem; min-height: 19rem; justify-content: center; }
+.cnt:has(.k.o) { min-height: 25rem; }
 .power-title.pick + .cnt { min-height: 0; padding-bottom: 0.6rem; }
-.cnt-lead { font-size: 1.18rem; line-height: 1.2; font-weight: 500; }
-.cnt-lead span { display: block; }
-.cnt-n { font-size: 25vw; font-weight: 300; letter-spacing: -0.07em; line-height: 0.9; white-space: nowrap; padding: 0.06em 0 0.14em; }
-.cnt-n small { font-size: 0.26em; letter-spacing: -0.03em; font-weight: 500; margin-inline-end: 0.3em; }
-.cnt-none { font-size: 1.4rem; line-height: 1.25; font-weight: 500; padding-block: 1rem; }
-.cnt-go { display: grid; gap: 0.6rem; }
-.k { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.55rem; padding: 0.4rem 1.2rem; background: var(--key); color: var(--on-key); border: 0; border-radius: 0; font-weight: 600; text-decoration: none; cursor: pointer; text-align: start; }
+.cnt-n { order: 1; font-size: clamp(5.2rem, 27vw, 7.6rem); font-weight: 200; letter-spacing: -0.065em; line-height: 1; white-space: nowrap; padding: 0.04em 0 0.06em; }
+.cnt-n small { font-size: 0.24em; letter-spacing: -0.02em; font-weight: 400; color: var(--ink-2); margin: 0 0.55em 0 0.1em; }
+.cnt-n small:last-child { margin-inline-end: 0; }
+.cnt-lead { order: 2; font-size: 1.1rem; line-height: 1.35; font-weight: 500; color: var(--ink-2); max-width: 30ch; }
+.cnt-lead span { display: inline; }
+.cnt-none { font-size: 1.3rem; line-height: 1.3; font-weight: 500; padding-block: 1rem; max-width: 34ch; }
+.cnt-go { order: 3; display: grid; gap: 0.6rem; width: 100%; max-width: 24rem; margin-top: 1.5rem; }
+.k { display: flex; justify-content: center; align-items: center; gap: 0.7rem; min-height: 3.4rem; padding: 0.4rem 1.4rem; background: var(--key); color: var(--on-key); border: 0; border-radius: 99px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .k:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
-.k.o { background: none; color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; }
-.k .icon { width: 1.5rem; height: 1.5rem; }
-.day-list { min-height: 9.4rem; align-content: start; display: grid; gap: 0.5rem; padding-block: 0.4rem 1.2rem; }
+.k.o { background: var(--glass, transparent); color: var(--ink); box-shadow: 0 0 0 1px var(--edge, var(--ink)) inset; }
+.k .icon { width: 1.3rem; height: 1.3rem; }
+.day-list { min-height: 9.4rem; align-content: start; justify-items: center; display: grid; gap: 0.6rem; padding-block: 0.4rem 1.2rem; }
 .day-list .small { font-weight: 500; font-size: 1rem; }
-.slots { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.slots li { padding: 0.3rem 0.8rem; border: 2px solid var(--rule); font-weight: 600; background: var(--f); }
-.slots li.past { border-color: var(--line); font-weight: 400; opacity: 0.62; }
-/* Копія поза TTL: поле втрачає насиченість, а вік стоїть біля відповіді. */
+.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
+.slots li { padding: 0.35rem 0.95rem; border-radius: 99px; font-weight: 600; background: var(--glass, var(--f)); box-shadow: 0 0 0 1px var(--edge, var(--rule)) inset; }
+.slots li.past { font-weight: 400; color: var(--ink-2); background: none; box-shadow: 0 0 0 1px var(--line) inset; }
+/* Копія поза TTL: небо тьмяніє, а вік стоїть біля відповіді. */
 .power[data-stale] { filter: saturate(0.45); }
-.power-age { font-weight: 700; margin-top: -0.4rem; }
-.slots li.now { background: var(--key); color: var(--on-key); }
-.power > :is(.strip, .strip-hold) { min-height: 10.6rem; padding-top: 2.5rem; }
-.power-foot { min-height: 3.7rem; padding-top: 0.6rem; }
+.power-age { font-weight: 700; margin-top: 0.2rem; }
+.slots li.now { background: var(--key); color: var(--on-key); box-shadow: none; }
+/* Смуга доби лежить на склі, як картка погоди. */
+.power > :is(.strip, .strip-hold) { min-height: 9.6rem; max-width: 72rem; margin-top: 0.4rem; padding: 2.7rem 1.1rem 0.9rem; border-radius: 26px; background: var(--glass); box-shadow: 0 0 0 1px var(--edge) inset; text-align: start; }
+.power > .strip-hold.empty-bars { padding-top: 1.1rem; }
+.power-foot { min-height: 3.7rem; padding-top: 0.9rem; }
+.power-foot .prov { justify-content: center; color: var(--ink); }
 .power > .panel { margin-block: 0.6rem; }
 .power > .day-list.swap + .empty-bars { min-height: 4rem; }
 .empty-bars { display: grid; align-content: end; }
-.empty-bars .off-note { border: 0; border-top: 2px solid var(--rule); padding-top: 0.7rem; color: var(--ink); }
+.empty-bars .off-note { border: 0; padding-top: 0.2rem; color: var(--ink); }
 @media (min-width: 60rem) {
-  .power { --cols: 12; padding-bottom: 0.6rem; }
-  .power-title { font-size: clamp(6rem, 14.4vw, 13.9rem); line-height: 0.84; padding: 1.4rem 0 1rem 0.2rem; align-self: end; }
-  .power-title.two { font-size: clamp(6rem, min(13vw, 20vh), 12.4rem); line-height: 0.88; }
-  .power-title.long { font-size: clamp(5rem, 11vw, 10.6rem); line-height: 0.9; }
+  .power { padding-bottom: 0.8rem; }
+  .power-title { font-size: clamp(3.2rem, 4.6vw, 4.6rem); padding-top: 3.2rem; }
+  .power-title.long { font-size: clamp(3rem, 4.2vw, 4.2rem); }
+  .power-title.pick { font-size: clamp(3.4rem, 6vw, 6rem); }
   .power-foot { min-height: 2.6rem; }
-  .cnt, .cnt:has(.k.o) { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; align-content: end; gap: 0; padding-bottom: 1.6rem; min-height: 9.4rem; }
-  .cnt-lead { grid-column: span 3; font-size: clamp(1.15rem, 1.65vw, 1.4rem); padding: 0 0 0.2rem 0.7rem; }
-  .cnt-n { grid-column: span 6; font-size: clamp(4rem, 9.4vw, 8.9rem); line-height: 0.8; padding: 0 0 0 0.45rem; }
-  .cnt-none { grid-column: span 6; }
-  .cnt-go { grid-column: 10 / -1; padding-inline: 0.7rem; }
-  .power > :is(.strip, .strip-hold) { min-height: 14.2rem; padding-top: 2.9rem; }
+  .cnt, .cnt:has(.k.o) { min-height: 20rem; padding-bottom: 1.6rem; }
+  .cnt-n { font-size: clamp(8rem, 13.6vw, 12.25rem); }
+  .cnt-lead { font-size: clamp(1.15rem, 1.5vw, 1.32rem); max-width: none; }
+  .cnt-go { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; }
+  .cnt-go .k { min-width: 13rem; }
+  .power > :is(.strip, .strip-hold) { min-height: 13.4rem; padding: 3rem 1.8rem 1rem; border-radius: 34px; }
   .day-list { min-height: 7.2rem; }
   .power > .day-list.swap + .empty-bars { min-height: 7.4rem; }
 }
