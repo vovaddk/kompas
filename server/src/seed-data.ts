@@ -361,9 +361,28 @@ export type HelpSeed = {
   createdAt: string;
 };
 
+/**
+ * Волонтери з іменем, усі вигадані. Окремо від спільного розіграшу, щоб наявні записи не змінили
+ * місця й текстів. Ідентифікатор сталий: topUp дописує запис і в уже наповнену базу.
+ */
+const PEOPLE: Omit<HelpSeed, 'createdAt' | 'contact'>[] = [
+  {
+    id: 'help-37',
+    kind: 'offer',
+    category: 'power',
+    title: 'Ірина: заряджу телефони, павербанки й медичні прилади',
+    text: 'Волонтерка зі Сміли. Станція на 2 кВт·год, щодня з 9 до 21. Можу привезти заряджений павербанк, якщо людина не виходить з дому.',
+    urgent: false,
+    photo: '/demo/station.webp',
+    settlement: 'Сміла',
+    lat: 49.2318,
+    lng: 31.8794,
+  },
+];
+
 export function makeHelp(now: Date): HelpSeed[] {
   const r = prng(4242);
-  return Array.from({ length: 36 }, (_, i) => {
+  const drawn = Array.from({ length: 36 }, (_, i) => {
     const h = HELP[i % HELP.length]!;
     const p = place(r);
     return {
@@ -381,4 +400,10 @@ export function makeHelp(now: Date): HelpSeed[] {
       createdAt: new Date(now.getTime() - i * 2_700_000 - 600_000).toISOString(),
     };
   });
+  const named = PEOPLE.map((p, k) => ({
+    ...p,
+    contact: `демо-контакт ${drawn.length + k + 1}`,
+    createdAt: new Date(now.getTime() - (k + 1) * 300_000).toISOString(),
+  }));
+  return [...drawn, ...named];
 }

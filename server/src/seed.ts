@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { openDb, nextSeq, type DB } from './db.ts';
 import { dbFile } from './env.ts';
-import { makeAddresses, makeHelp, makePoints } from './seed-data.ts';
+import { makeAddresses, makeHelp, makePoints, type HelpSeed } from './seed-data.ts';
 
 function insertPlaces(db: DB, verb: 'INSERT' | 'INSERT OR IGNORE') {
   const p = db.prepare(`${verb} INTO points VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
@@ -24,6 +24,27 @@ function insertPlaces(db: DB, verb: 'INSERT' | 'INSERT OR IGNORE') {
   for (const x of makeAddresses()) a.run(x.id, x.label, x.settlement, x.queue, x.lat, x.lng);
 }
 
+function insertHelp(db: DB, x: HelpSeed) {
+  db.prepare(
+    `INSERT INTO help_requests(id, seq, kind, category, title, text, settlement, contact, urgent, photo, lat, lng, created_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+  ).run(
+    x.id,
+    nextSeq(db, 'help'),
+    x.kind,
+    x.category,
+    x.title,
+    x.text,
+    x.settlement,
+    x.contact,
+    x.urgent ? 1 : 0,
+    x.photo,
+    x.lat,
+    x.lng,
+    x.createdAt,
+  );
+}
+
 /** Наповнює лише довідкові таблиці. Звернень користувачів не чіпає. */
 export function seed(db: DB, now = new Date()) {
   db.transaction(() => {
@@ -31,36 +52,19 @@ export function seed(db: DB, now = new Date()) {
       `DELETE FROM points; DELETE FROM addresses; DELETE FROM help_requests WHERE id LIKE 'help-%';`,
     );
     insertPlaces(db, 'INSERT');
-    const h = db.prepare(
-      `INSERT INTO help_requests(id, seq, kind, category, title, text, settlement, contact, urgent, photo, lat, lng, created_at)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-    );
-    for (const x of makeHelp(now))
-      h.run(
-        x.id,
-        nextSeq(db, 'help'),
-        x.kind,
-        x.category,
-        x.title,
-        x.text,
-        x.settlement,
-        x.contact,
-        x.urgent ? 1 : 0,
-        x.photo,
-        x.lat,
-        x.lng,
-        x.createdAt,
-      );
+    for (const x of makeHelp(now)) insertHelp(db, x);
     db.prepare(`INSERT OR REPLACE INTO meta(key, value) VALUES ('seeded_at', ?)`).run(
       now.toISOString(),
     );
   })();
 }
 
-/** Дописує в наявну базу записи, яких бракує (нові міста). Наявних рядків не змінює. */
-export function topUp(db: DB) {
+/** Дописує в наявну базу записи, яких бракує (нові міста, нові волонтери). Наявних рядків не змінює. */
+export function topUp(db: DB, now = new Date()) {
   db.transaction(() => {
     insertPlaces(db, 'INSERT OR IGNORE');
+    const has = db.prepare('SELECT 1 FROM help_requests WHERE id = ?');
+    for (const x of makeHelp(now)) if (!has.get(x.id)) insertHelp(db, x);
   })();
 }
 

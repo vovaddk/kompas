@@ -5,7 +5,7 @@ import type {
 import { matchesAddress } from '../../../server/src/address-search.ts';
 import { demoAnswer } from '../../../server/src/answers.ts';
 import { DemoOutageProvider } from '../../../server/src/outages.ts';
-import { makeAddresses, makeHelp, makePoints, SETTLEMENTS } from '../../../server/src/seed-data.ts';
+import { makeAddresses, makeHelp, makePoints, SETTLEMENTS, type HelpSeed } from '../../../server/src/seed-data.ts';
 import {
   appealSchema, bootstrapQuery, feedbackSchema, fieldErrors, helpActionSchema, helpQuery, helpSchema, idempotencyKey,
   lookupSchema, pointsQuery, responseSchema, supplementSchema,
@@ -51,17 +51,26 @@ function km(a: LatLng, b: LatLng): number {
   return Math.round(12742 * Math.asin(Math.sqrt(h)) * 10) / 10;
 }
 
+const seededHelp = (h: HelpSeed, seq: number): Help => ({
+  id: h.id, kind: h.kind, category: h.category, title: h.title, text: h.text, settlement: h.settlement, urgent: h.urgent,
+  photo: h.photo, createdAt: h.createdAt, lat: h.lat, lng: h.lng, seeded: true, responses: 0, expiresAt: null,
+  seq, secret: null, state: 'open',
+});
+
+/** Як topUp на сервері: у збережений раніше стан дописуються нові вигадані записи, наявні не змінюються. */
+function topUp(s: State): State {
+  for (const h of makeHelp(new Date())) if (!s.help.some((x) => x.id === h.id)) s.help.push(seededHelp(h, ++s.seq.help));
+  return s;
+}
+
 function fresh(): State {
   const now = new Date();
+  const help = makeHelp(now).map((h, i) => seededHelp(h, i + 1));
   return {
     seededAt: now.toISOString(),
-    seq: { appeal: 0, help: 36, response: 0 },
+    seq: { appeal: 0, help: help.length, response: 0 },
     appeals: [],
-    help: makeHelp(now).map((h, i) => ({
-      id: h.id, kind: h.kind, category: h.category, title: h.title, text: h.text, settlement: h.settlement, urgent: h.urgent,
-      photo: h.photo, createdAt: h.createdAt, lat: h.lat, lng: h.lng, seeded: true, responses: 0, expiresAt: null,
-      seq: i + 1, secret: null, state: 'open',
-    })),
+    help,
     responses: [],
     keys: {},
   };
@@ -71,7 +80,7 @@ let memory: State | null = null;
 async function load(): Promise<State> {
   // kv очищає «Видалити локальні дані»: після цього імітація починає з чистого стану.
   const saved = (await (await db()).get('kv', KEY).catch(() => undefined)) as State | undefined;
-  return (memory = saved ?? (memory && !memory.appeals.length && !memory.responses.length ? memory : fresh()));
+  return (memory = saved ? topUp(saved) : memory && !memory.appeals.length && !memory.responses.length ? memory : fresh());
 }
 const save = async (s: State) => void (await (await db()).put('kv', s, KEY).catch(() => undefined));
 

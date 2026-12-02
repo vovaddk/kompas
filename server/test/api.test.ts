@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { buildApp } from '../src/app.ts';
 import { openDb, type DB } from '../src/db.ts';
-import { seed } from '../src/seed.ts';
+import { seed, topUp } from '../src/seed.ts';
 import { simFromEnv } from '../src/sim.ts';
 import { TokenBucket } from '../src/limits.ts';
 import Database from 'better-sqlite3';
@@ -578,5 +578,27 @@ describe('керування стендом', () => {
     for (const url of ['/api/_sim', '/api/%5Fsim', '/api/_sim?x=1'])
       for (const method of ['GET', 'POST'] as const)
         expect((await app.inject({ method, url, payload: method === 'POST' ? {} : undefined, headers: far })).statusCode, `${method} ${url}`).toBe(404);
+  });
+});
+
+describe('вигадані волонтери', () => {
+  type Row = { id: string; title: string; settlement: string; kind: string; category: string; seq: number };
+  const row = (id: string) => db.prepare('SELECT id, title, settlement, kind, category, seq FROM help_requests WHERE id = ?').get(id) as Row | undefined;
+
+  it('Ірина зі Сміли є серед пропозицій допомоги', async () => {
+    const items = (await app.inject('/api/help-requests?limit=100')).json<HelpPage>().items;
+    const irina = items.find((h) => h.id === 'help-37');
+    expect(irina).toMatchObject({ kind: 'offer', category: 'power', settlement: 'Сміла' });
+    expect(irina?.title).toMatch(/^Ірина/);
+  });
+
+  it('topUp дописує її в базу, наповнену раніше, один раз і без змін наявного', () => {
+    const before = row('help-01');
+    db.prepare("DELETE FROM help_requests WHERE id = 'help-37'").run();
+    topUp(db);
+    topUp(db);
+    expect((db.prepare("SELECT COUNT(*) n FROM help_requests WHERE id = 'help-37'").get() as { n: number }).n).toBe(1);
+    expect(row('help-37')?.settlement).toBe('Сміла');
+    expect(row('help-01')).toEqual(before);
   });
 });
