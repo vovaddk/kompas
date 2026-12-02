@@ -240,7 +240,8 @@ export default function MapView({ points, center, focus, region, height, label, 
     b.textContent = p.name ?? '';
     // Серед справжніх вулиць вигадану точку позначено на самій картці.
     if (town && inCity(town, p as LatLng)) b.append(' ', Object.assign(document.createElement('i'), { className: 'map-demo', textContent: 'демо' }));
-    const at = [p.distanceKm === undefined ? p.settlement : `${p.distanceKm.toLocaleString('uk')} км`, side(center, p)].filter(Boolean).join(', ');
+    const close = p.distanceKm !== undefined && p.distanceKm < 0.05;
+    const at = [p.distanceKm === undefined ? p.settlement : close ? 'поруч' : `${p.distanceKm.toLocaleString('uk')} км`, !close && side(center, p)].filter(Boolean).join(', ');
     const more = [p.address, p.hours].filter(Boolean).join(', ');
     const line = document.createElement('span');
     line.textContent = more;

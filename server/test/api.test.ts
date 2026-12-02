@@ -16,6 +16,7 @@ import type {
   HelpReceipt,
   MyHelp,
   MyResponse,
+  PointsPage,
   ResponseReceipt,
 } from '../src/contract.ts';
 
@@ -616,5 +617,21 @@ describe('справжні адреси', () => {
     topUp(db);
     const a = db.prepare('SELECT label, settlement, lat, lng FROM addresses WHERE id = ?').get(id);
     expect(a).toMatchObject({ label: 'Сміла, вул. Юрія Пасхаліна, 43А', settlement: 'Сміла' });
+  });
+});
+
+describe('справжні пункти', () => {
+  const id = 'resilience-smila-paskhalina-44b';
+  it('пункт незламності на Пасхаліна 44Б найближчий до Пасхаліна 43А', async () => {
+    const r = await app.inject('/api/points?type=resilience&near=49.20061,31.88463&limit=3');
+    const items = r.json<PointsPage>().items;
+    expect(items[0]).toMatchObject({ id, settlement: 'Сміла', address: 'вул. Юрія Пасхаліна, 44Б' });
+    expect(items[0]!.distanceKm).toBeLessThan(0.1);
+  });
+
+  it('topUp дописує його в базу, наповнену раніше', () => {
+    db.prepare('DELETE FROM points WHERE id = ?').run(id);
+    topUp(db);
+    expect(db.prepare('SELECT type, settlement FROM points WHERE id = ?').get(id)).toEqual({ type: 'resilience', settlement: 'Сміла' });
   });
 });

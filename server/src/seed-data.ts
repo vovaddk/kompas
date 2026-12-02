@@ -136,6 +136,28 @@ function place(r: () => number) {
 /** Пунктів кожного виду в місті поза областю. */
 const BEYOND_COUNT: Record<PointType, number> = { resilience: 6, shelter: 6, aid: 4, water: 4, pharmacy: 5, hospital: 3, trauma: 2 };
 
+/**
+ * Справжні пункти, додані на прохання. Окремо від розіграшу: наявні пункти не змінюються, topUp дописує їх у базу.
+ * Відомі лише вид і адреса. Години й послуги типові для пункту незламності, телефону немає, щоб не вигадувати номер.
+ */
+const REAL_POINTS: Point[] = [
+  {
+    id: 'resilience-smila-paskhalina-44b',
+    type: 'resilience',
+    name: 'Пункт незламності',
+    settlement: 'Сміла',
+    address: 'вул. Юрія Пасхаліна, 44Б',
+    hours: 'цілодобово',
+    is24x7: true,
+    phone: null,
+    services: ['heat', 'power', 'internet', 'water'],
+    note: null,
+    // Номерів на вулиці в OpenStreetMap немає: точка біля середини вулиці, на парному боці від 43А.
+    lat: 49.20074,
+    lng: 31.88479,
+  },
+];
+
 export function makePoints(): Point[] {
   const r = prng(20260101);
   const r2 = prng(20260202);
@@ -156,7 +178,7 @@ export function makePoints(): Point[] {
           }),
         );
   }
-  return out;
+  return [...out, ...REAL_POINTS];
 }
 
 function makePoint(r: () => number, type: PointType, i: number, p: ReturnType<typeof place>): Point {

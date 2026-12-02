@@ -74,7 +74,7 @@ function Places({ places, address }: Pick<SheetProps, 'places' | 'address'>) {
               <span>{p.settlement}, {p.address}</span>
             </div>
             <div class="pp-far">
-              {p.distanceKm !== undefined && <b>{p.distanceKm.toLocaleString('uk')} км</b>}
+              {p.distanceKm !== undefined && <b>{p.distanceKm < 0.05 ? 'поруч' : `${p.distanceKm.toLocaleString('uk')} км`}</b>}
               <span>{p.hours}</span>
             </div>
           </li>

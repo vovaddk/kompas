@@ -9,7 +9,7 @@ import { allows, runtime } from '../core/runtime.ts';
 import { settings } from '../core/settings.ts';
 import { useStore } from '../core/store.ts';
 import { useData } from '../core/use-data.ts';
-import { Distance, side } from '../ui/Distance.tsx';
+import { Distance, near as nearby } from '../ui/Distance.tsx';
 import { editAddress } from '../ui/edit-address.ts';
 import { HELP_ICON, POINT_ICON } from '../ui/glyphs.ts';
 import { MapHold, useKept, useMapSlot } from '../ui/hold.tsx';
@@ -171,7 +171,7 @@ export default function Home() {
                           <b>{p.name}</b>
                           <span class="muted">{p.address}, {p.hours}</span>
                         </span>
-                        {p.distanceKm !== undefined && <span class="far"><span class="dist">{p.distanceKm.toLocaleString('uk')} км</span>{side(s.address, p)}</span>}
+                        <Distance km={p.distanceKm} from={s.address} to={p} />
                       </li>
                     ))}
                   </ul>
@@ -201,7 +201,7 @@ export default function Home() {
               <ul class="pts">
                 {points.slice(0, 4).map((p) => (
                   <li key={p.id}>
-                    <span class="km">{p.distanceKm === undefined ? <Icon name={p.type ? POINT_ICON[p.type] : 'pin'} /> : <>{p.distanceKm.toLocaleString('uk')}<small>км</small></>}</span>
+                    <span class="km">{p.distanceKm === undefined ? <Icon name={p.type ? POINT_ICON[p.type] : 'pin'} /> : nearby(p.distanceKm) ? <small>поруч</small> : <>{p.distanceKm.toLocaleString('uk')}<small>км</small></>}</span>
                     <span>
                       <b>{p.name}</b>
                       <span class="muted">{p.settlement}, {p.address}, {p.hours}</span>

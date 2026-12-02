@@ -15,13 +15,16 @@ function azimuth(a: LatLng, b: LatLng): number {
 export const side = (from: LatLng | null | undefined, to: Partial<LatLng>): string =>
   from && to.lat !== undefined && to.lng !== undefined ? SIDES[Math.round(azimuth(from, to as LatLng) / 45) % 8]! : '';
 
+/** Сервер округлює до 0,1 км: менше 50 м — це «поруч», а не «0 км» зі стороною світу. */
+export const near = (km: number) => km < 0.05;
+
 /** Відстань і напрямок. Напрямок є лише тоді, коли відомі координати пункту. */
 export function Distance({ km, from, to }: { km?: number; from?: LatLng | null; to: Partial<LatLng> }) {
   if (km === undefined) return null;
   return (
     <span class="far">
-      <span class="dist">{km.toLocaleString('uk')} км</span>
-      {side(from, to)}
+      <span class="dist">{near(km) ? 'поруч' : `${km.toLocaleString('uk')} км`}</span>
+      {!near(km) && side(from, to)}
     </span>
   );
 }
