@@ -2,75 +2,75 @@
 // Розміри після brotli. url — для перевірки cᵢ(t) у Cache API.
 export const SIZES: Record<string, { bytes: number; url?: string }> = {
   "shell-html": {
-    "bytes": 475
+    "bytes": 474
   },
   "core-css": {
     "bytes": 8990,
-    "url": "/assets/index-GCpV7sl4.css"
+    "url": "/assets/index.css"
   },
   "core-js": {
-    "bytes": 31542,
-    "url": "/assets/index-CvJTkoiy.js"
+    "bytes": 31706,
+    "url": "/assets/index.js"
   },
   "page-home": {
-    "bytes": 6386,
-    "url": "/assets/Home-BLuDEO4f.js"
+    "bytes": 6371,
+    "url": "/assets/Home.js"
   },
   "page-outage": {
-    "bytes": 7655,
-    "url": "/assets/Outage-Cz1-M4Vu.js"
+    "bytes": 7617,
+    "url": "/assets/Outage.js"
   },
   "page-points": {
-    "bytes": 6049,
-    "url": "/assets/Points-DH56GfFe.js"
+    "bytes": 6050,
+    "url": "/assets/Points.js"
   },
   "page-help": {
-    "bytes": 8538,
-    "url": "/assets/Help-BwJ9oRO5.js"
+    "bytes": 8536,
+    "url": "/assets/Help.js"
   },
   "page-appeal": {
-    "bytes": 6092,
-    "url": "/assets/Appeal-CJ4JZJMe.js"
+    "bytes": 6095,
+    "url": "/assets/Appeal.js"
   },
   "page-status": {
-    "bytes": 4539,
-    "url": "/assets/Appeals-yY7QI9Wu.js"
+    "bytes": 4550,
+    "url": "/assets/Appeals.js"
   },
   "page-reference": {
-    "bytes": 1735,
-    "url": "/assets/Reference-ynHTTf8_.js"
+    "bytes": 1736,
+    "url": "/assets/Reference.js"
   },
   "full-css": {
     "bytes": 648,
-    "url": "/assets/full-style-hjdfsMYn.css"
+    "url": "/assets/full-style.css"
   },
   "font": {
     "bytes": 17828,
-    "url": "/assets/geologica-poster-CpvVeBo4.woff2"
+    "url": "/assets/geologica-poster.woff2"
   },
   "home-extras": {
-    "bytes": 937,
-    "url": "/assets/HomeExtras-BTaKntnb.js"
+    "bytes": 938,
+    "url": "/assets/HomeExtras.js"
   },
   "day-scale": {
-    "bytes": 1895,
-    "url": "/assets/DayScale-B-LIXjHR.js"
+    "bytes": 1896,
+    "url": "/assets/DayScale.js"
   },
   "form-extras": {
-    "bytes": 1885,
-    "url": "/assets/FormExtras-D6GfHYRp.js"
+    "bytes": 1890,
+    "url": "/assets/FormExtras.js"
   },
   "reference-extras": {
-    "bytes": 1104,
-    "url": "/assets/ReferenceExtras-_xcQnOF8.js"
+    "bytes": 1107,
+    "url": "/assets/ReferenceExtras.js"
   },
   "map-js": {
-    "bytes": 197253,
-    "url": "/assets/MapView-CndJggkW.js"
+    "bytes": 197261,
+    "url": "/assets/MapView.js"
   },
   "map-css": {
     "bytes": 4408,
-    "url": "/assets/MapView-BfJHcBTO.css"
+    "url": "/assets/MapView.css"
   },
   "photos": {
     "bytes": 27115

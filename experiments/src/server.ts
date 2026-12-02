@@ -56,7 +56,12 @@ export class TestServer {
         (r) => r.ok,
         () => false,
       );
-      if (ok) return new TestServer(url, proc, dir);
+      // Відповів саме наш процес, а не сторонній сервер на тому ж порту.
+      if (ok) {
+        await new Promise((r) => setTimeout(r, 150));
+        if (proc.exitCode !== null) throw new Error(`Порт ${port} зайнятий іншим сервером: ${err}`);
+        return new TestServer(url, proc, dir);
+      }
       await new Promise((r) => setTimeout(r, 100));
     }
     throw new Error(`Сервер не відповів на порту ${port}: ${err}`);
@@ -76,9 +81,11 @@ export class TestServer {
   }
 
   async stop(): Promise<void> {
-    const done = new Promise((r) => this.proc.once('exit', r));
-    this.proc.kill();
-    await done;
+    if (this.proc.exitCode === null) {
+      const done = new Promise((r) => this.proc.once('exit', r));
+      this.proc.kill();
+      await done;
+    }
     rmSync(this.dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 }

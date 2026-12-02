@@ -354,3 +354,16 @@ test.describe('діагностика й тестування', () => {
     expect(s.sus.map((x: { score: number }) => x.score)).toEqual([100, 100, 100]);
   });
 });
+
+test('стан кешу: після першого візиту метод бачить збережені файли форми', async ({ page, app }) => {
+  await page.goto(app('/zvernennia/nove'));
+  await swReady(page);
+  await page.waitForTimeout(1500);
+  await page.goto(app('/diagnostyka'));
+  const row = page.getByTestId('candidates').first().locator('tr', { hasText: 'Полегшений' }).first();
+  await expect(row).toBeVisible();
+  // D без кешу понад 40 КБ; із кешем лишається сам API-запит.
+  await expect
+    .poll(async () => Number((await row.locator('td').first().innerText()).replace(/\s/g, '').replace(',', '.')), { timeout: 10_000 })
+    .toBeLessThan(5);
+});

@@ -4,6 +4,7 @@ import type { OperationId } from '../adaptive/types.ts';
 import { APP_NAME } from '../core/app-name.ts';
 import { on } from '../core/bus.ts';
 import { preloadFor, useExtra, type ExtraId } from '../core/extras.ts';
+import { applyUpdate, checkUpdate } from '../core/pwa.ts';
 import { route } from '../core/router.ts';
 import { allows, runtime, setOperation } from '../core/runtime.ts';
 import { useStore } from '../core/store.ts';
@@ -38,6 +39,7 @@ function Page({ path }: { path: string }) {
   const def = ROUTES[path];
   const [C, setC] = useState<ComponentType | null>(() => loaded.get(path) ?? null);
   const [failed, setFailed] = useState(false);
+  const [outdated, setOutdated] = useState(false);
   const first = useRef(true);
 
   useEffect(() => {
@@ -52,7 +54,12 @@ function Page({ path }: { path: string }) {
           loaded.set(path, m.default);
           if (live) setC(() => m.default);
         },
-        () => live && setFailed(true),
+        () => {
+          if (!live) return;
+          setFailed(true);
+          // Файл міг зникнути через випуск нової версії: тоді повтор не допоможе, а оновлення допоможе.
+          void checkUpdate().then((yes) => live && setOutdated(yes));
+        },
       );
     if (!hit) void get();
     document.title = `${def.title} · ${APP_NAME}`;
@@ -88,10 +95,17 @@ function Page({ path }: { path: string }) {
     return (
       <div class="stack">
         <h1 tabIndex={-1}>{def.title}</h1>
-        <Note kind="err" role="status">
-          <span>Ця сторінка ще не збережена на пристрої, а завантажити її не вдалося.</span>
-          <button class="btn" type="button" onClick={() => location.reload()}>Завантажити ще раз</button>
-        </Note>
+        {outdated ? (
+          <Note kind="wait" icon="sync" role="status">
+            <span>Вийшла нова версія застосунку, файлів попередньої на сервері вже немає. Чернетки й черга збережуться.</span>
+            <button class="btn primary" type="button" onClick={applyUpdate}>Оновити застосунок</button>
+          </Note>
+        ) : (
+          <Note kind="err" role="status">
+            <span>Ця сторінка ще не збережена на пристрої, а завантажити її не вдалося.</span>
+            <button class="btn" type="button" onClick={() => location.reload()}>Завантажити ще раз</button>
+          </Note>
+        )}
       </div>
     );
   if (!C)

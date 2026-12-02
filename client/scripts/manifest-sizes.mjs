@@ -4,9 +4,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(root, 'dist');
+const dist = process.env.DIST_DIR ?? join(root, 'dist');
 const m = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
 
+// Без хешу: інакше запис маніфесту змінює збірку, а збірка — маніфест, і нерухомої точки немає.
+const stable = (f) => `/${f}`.replace(/-[\w-]{8}(?=\.\w+$)/, '');
 const wire = (file) => {
   const p = join(dist, file);
   return statSync(existsSync(`${p}.br`) ? `${p}.br` : p).size;
@@ -33,12 +35,12 @@ const sum = (files) => files.reduce((n, f) => n + wire(f), 0);
 const js = (key, withCss = true) => {
   if (!m[key]) throw new Error(`У збірці немає ${key}`);
   const css = withCss ? (m[key].css ?? []) : [];
-  return { bytes: sum([...jsOf(key), ...css]), url: `/${m[key].file}` };
+  return { bytes: sum([...jsOf(key), ...css]), url: stable(m[key].file) };
 };
 const css = (key) => {
   // Модуль із самим лише CSS згортається у файл таблиці стилів.
   const files = m[key].css ?? (m[key].file.endsWith('.css') ? [m[key].file] : []);
-  return { bytes: sum(files), url: files[0] ? `/${files[0]}` : undefined };
+  return { bytes: sum(files), url: files[0] && stable(files[0]) };
 };
 // Мапа довантажує одне місто за адресою: рахуємо найважче, бо адреса наперед невідома.
 const cities = Object.keys(m).filter((k) => /^src\/extras\/\w+-data\.ts$/.test(k));
@@ -50,7 +52,7 @@ const photos = existsSync(demo) ? readdirSync(demo).map((f) => statSync(join(dem
 const sizes = {
   'shell-html': { bytes: wire('index.html') },
   'core-css': css('index.html'),
-  'core-js': { bytes: sum([...coreFiles]), url: `/${entry.file}` },
+  'core-js': { bytes: sum([...coreFiles]), url: stable(entry.file) },
   'page-home': js('src/pages/Home.tsx'),
   'page-outage': js('src/pages/Outage.tsx'),
   'page-points': js('src/pages/Points.tsx'),
@@ -59,7 +61,7 @@ const sizes = {
   'page-status': js('src/pages/Appeals.tsx'),
   'page-reference': js('src/pages/Reference.tsx'),
   'full-css': css('src/extras/full-style.ts'),
-  font: font ? { bytes: wire(font.file), url: `/${font.file}` } : { bytes: 0 },
+  font: font ? { bytes: wire(font.file), url: stable(font.file) } : { bytes: 0 },
   'home-extras': js('src/extras/HomeExtras.tsx'),
   'day-scale': js('src/extras/DayScale.tsx'),
   'form-extras': js('src/extras/FormExtras.tsx'),

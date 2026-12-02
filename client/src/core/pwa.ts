@@ -7,6 +7,24 @@ import { settings } from './settings.ts';
 import { activePaths } from './use-data.ts';
 
 let waiting: ServiceWorker | null = null;
+/** Іншу версію вже активувала інша вкладка: тут лишилося тільки перезавантажити сторінку. */
+let replaced = false;
+const updateReady = () => replaced || waiting?.state === 'installed';
+
+// Слухаємо від самого старту: реєстрація відкладена, а інша вкладка може оновити застосунок раніше.
+if (caps.serviceWorker && 'serviceWorker' in navigator) {
+  // Один воркер веде всі вкладки. Перша поява контролера — не оновлення, наступна означає нову версію.
+  let controlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!controlled) {
+      controlled = true;
+      return;
+    }
+    replaced = true;
+    // Не перезавантажуємо самі: у цій вкладці може бути незбережений текст.
+    emit('sw-update');
+  });
+}
 
 /** Дозавантаження решти сторінок: лише повний режим, видима сторінка, через 20 с спокою. */
 function scheduleWarm() {
@@ -76,8 +94,34 @@ export async function setupServiceWorker() {
 }
 
 export function applyUpdate() {
+  if (replaced || waiting?.state !== 'installed') return location.reload();
   navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-  waiting?.postMessage({ type: 'skip-waiting' });
+  waiting.postMessage({ type: 'skip-waiting' });
+  // Активація може затриматися: за кілька секунд перезавантажуємо однаково.
+  setTimeout(() => location.reload(), 4000);
+}
+
+/**
+ * Перехід усередині застосунку не змушує браузер шукати нову версію, тому після збою завантаження питаємо явно.
+ * true — нова версія встановлена, і перезавантаження справді допоможе.
+ */
+export async function checkUpdate(timeoutMs = 12_000): Promise<boolean> {
+  if (updateReady()) return true;
+  const reg = await navigator.serviceWorker?.getRegistration(`${BASE}/`).catch(() => undefined);
+  if (!reg) return false;
+  try {
+    await reg.update();
+  } catch {
+    return false; // немає зв'язку: обіцяти оновлення не можна
+  }
+  const w = reg.installing ?? reg.waiting;
+  if (w && w.state === 'installing')
+    await new Promise<void>((done) => {
+      setTimeout(done, timeoutMs);
+      w.addEventListener('statechange', () => done(), { once: true });
+    });
+  if (reg.waiting) waiting = reg.waiting;
+  return updateReady();
 }
 
 /** Браузер може очистити локальне сховище: просимо зберігати й повідомляємо про результат. */
