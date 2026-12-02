@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { AppealInput, Bootstrap, LatLng, OutageSchedule, Point, PointsPage } from '../../../server/src/contract.ts';
 import { apiGet } from '../core/api.ts';
 import { on } from '../core/bus.ts';
@@ -18,6 +18,21 @@ import { side } from '../ui/Distance.tsx';
 import { answer } from '../ui/PowerPanel.tsx';
 // Рядком, а не файлом: сторінка не має залежати від другого запиту, і стилі зникають разом із нею.
 import css from './minimum.css?inline';
+
+/** Аркуш через CSSOM, а не `<style>`: політика CSP `style-src 'self'` вбудовані стилі блокує. */
+let sheet: CSSStyleSheet | null = null;
+function useSheet() {
+  useLayoutEffect(() => {
+    if (!('adoptedStyleSheets' in document)) return;
+    sheet ??= new CSSStyleSheet();
+    sheet.replaceSync(css);
+    const own = sheet;
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, own];
+    return () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== own);
+    };
+  }, []);
+}
 
 /** Без near: перелік однаковий для всіх, тому його дозволено кешувати. Найближчі вибираються вже тут. */
 const POINTS = '/api/points?type=resilience&limit=200&fields=id,name,settlement,address,hours,phone,lat,lng';
@@ -298,9 +313,9 @@ export default function Minimum() {
   const s = useStore(settings);
   const mine = useMine();
   const { got, busy, error, refresh } = useDevice(s.queue);
+  useSheet();
   return (
     <div class="mn">
-      <style>{css}</style>
       <div>
         <h1 tabIndex={-1}>Мінімум</h1>
         <p class="dim">Лише текст, збережений на цьому пристрої.</p>

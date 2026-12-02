@@ -92,7 +92,7 @@ export class DemoOutageProvider implements OutageProvider {
         : [];
     return {
       demo: true,
-      source: 'DemoOutageProvider (вигадані дані)',
+      source: 'Вигаданий графік прототипу',
       updatedAt: updated.toISOString(),
       queue,
       days: Array.from({ length: 3 }, (_, i) => {

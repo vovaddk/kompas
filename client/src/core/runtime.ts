@@ -191,7 +191,8 @@ export function trigger(reason: string, observe = true) {
 export function setOperation(op: OperationId) {
   const r = runtime.get();
   if (r.op === op && r.candidate.v['core-js'] !== undefined && r.last) return;
-  runtime.set({ ...r, op, candidate: candidate(op, r.mode), overrides: new Set() });
+  // Увімкнене вручну («Увімкнути тут») лишається до кінця сесії, а не до наступного переходу.
+  runtime.set({ ...r, op, candidate: candidate(op, r.mode) });
   trigger('перехід на сторінку', false);
 }
 

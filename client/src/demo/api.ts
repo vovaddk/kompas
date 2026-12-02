@@ -2,6 +2,7 @@ import type {
   AppealAnswer, AppealCategory, AppealStatus, DemoAddress, HelpRequest, HelpState, LatLng, MyHelp, MyResponse, Point,
   PointType, ResponseState,
 } from '../../../server/src/contract.ts';
+import { matchesAddress } from '../../../server/src/address-search.ts';
 import { demoAnswer } from '../../../server/src/answers.ts';
 import { DemoOutageProvider } from '../../../server/src/outages.ts';
 import { makeAddresses, makeHelp, makePoints, SETTLEMENTS } from '../../../server/src/seed-data.ts';
@@ -96,7 +97,7 @@ async function idempotent(s: State, h: Headers, path: string, method: string, bo
   return reply;
 }
 
-const prov = (s: State) => ({ demo: true as const, source: 'Seed-дані прототипу', updatedAt: s.seededAt });
+const prov = (s: State) => ({ demo: true as const, source: 'Вигадані дані прототипу', updatedAt: s.seededAt });
 const near = (items: Point[], at?: LatLng): Point[] =>
   at ? items.map((p) => ({ ...p, distanceKm: km(at, p) })).sort((a, b) => a.distanceKm - b.distanceKm) : items;
 const project = (p: Point, f?: readonly string[]) => (f?.length ? Object.fromEntries(f.map((k) => [k, p[k as keyof Point]])) : p);
@@ -166,7 +167,7 @@ async function route(s: State, r: DemoRequest): Promise<Reply> {
   }
   if (is('GET', 'addresses')) {
     const t = (q.q ?? '').trim().slice(0, 80).toLowerCase();
-    return { status: 200, body: { ...prov(s), source: 'Вигадані адреси', items: addresses.filter((a) => a.label.toLowerCase().includes(t)).slice(0, t ? 12 : 100) } };
+    return { status: 200, body: { ...prov(s), source: 'Вигадані адреси', items: addresses.filter((a) => matchesAddress(a.label, t)).slice(0, t ? 12 : 100) } };
   }
   if (is('GET', 'points')) {
     const v = pointsQuery.safeParse(q);

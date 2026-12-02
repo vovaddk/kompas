@@ -9,6 +9,8 @@ export type Draft = {
   values: Record<string, string | boolean>;
   attachment: { name: string; type: string; blob: Blob } | null;
   updatedAt: number;
+  /** Зауваження сервера до полів: звернення відхилене й повернене на виправлення. */
+  errors?: Record<string, string>;
 };
 /** Подане з цього пристрою звернення разом з останнім ПІДТВЕРДЖЕНИМ статусом. */
 export type LocalAppeal = {

@@ -119,7 +119,7 @@ export default function Karta() {
               ) : d.loading ? (
                 <div class="wait"><Skeleton lines={8} /></div>
               ) : (
-                <p class="muted">Переліку на пристрої ще немає. Він збережеться, щойно буде зв’язок.</p>
+                <p class="muted">Переліку на пристрої ще немає. Він збережеться після першого вдалого завантаження.</p>
               )
             ) : (
               <>

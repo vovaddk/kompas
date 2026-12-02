@@ -191,6 +191,38 @@ export const retry = (id: string) =>
     o.status === 'error' ? { ...o, status: 'queued', nextAttemptAt: 0, message: undefined } : o,
   );
 
+/**
+ * Відхилене сервером звернення повертається у форму разом із вкладенням і зауваженнями до полів.
+ * Нова спроба отримає новий ключ: зміст зміниться, а старий ключ сервер пам'ятає за старим змістом.
+ */
+export async function toDraft(id: string): Promise<boolean> {
+  const d = await db();
+  const tx = d.transaction(['outbox', 'appeals', 'drafts'], 'readwrite');
+  const ops = tx.objectStore('outbox');
+  const cur = await ops.get(id);
+  const ok = cur?.kind === 'appeal' && cur.status === 'error' && !!cur.body;
+  if (ok) {
+    const values = Object.fromEntries(
+      Object.entries(cur.body as Record<string, string | boolean>).filter(([k]) => k !== 'attachmentExpected'),
+    );
+    const child = (await ops.getAll()).find((o) => o.dependsOn === id);
+    await tx.objectStore('drafts').put({
+      id: 'appeal',
+      form: 'appeal',
+      values,
+      attachment: child?.blob ? { name: child.fileName ?? 'file', type: child.blob.type, blob: child.blob } : null,
+      updatedAt: Date.now(),
+      errors: cur.fields,
+    });
+    await ops.delete(id);
+    if (child) await ops.delete(child.id);
+    await tx.objectStore('appeals').delete(id);
+  }
+  await tx.done;
+  emit('outbox-changed');
+  return ok;
+}
+
 /** Скасувати можна лише те, що не надсилається просто зараз: інакше сервер може його вже прийняти. */
 export async function cancel(id: string): Promise<boolean> {
   const d = await db();

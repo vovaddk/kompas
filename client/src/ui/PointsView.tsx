@@ -61,9 +61,13 @@ export function PointsView(p: Props) {
       { enableHighAccuracy: full, maximumAge: full ? 60_000 : 600_000, timeout: 15_000 },
     );
   };
-  // Автовизначення лише в повному режимі та якщо дозвіл уже надано або ще не питали.
+  // Автовизначення в повному режимі лише тоді, коли дозвіл уже надано: без запиту браузера посеред сторінки.
   useEffect(() => {
-    if (full && config !== 'lite-cache' && !s.address && !geo) locate();
+    if (!full || config === 'lite-cache' || s.address || geo) return;
+    void navigator.permissions
+      ?.query({ name: 'geolocation' })
+      .then((p) => p.state === 'granted' && locate())
+      .catch(() => undefined);
   }, [full]);
 
   // Один запит на весь набір: тип, «цілодобово» й відстань рахує пристрій, тому все працює й без зв'язку.
@@ -73,8 +77,9 @@ export function PointsView(p: Props) {
   const kept = useKept(p.set, d);
   const data = kept.data;
   const list = useMemo(
-    () => fromHere(data?.items ?? [], near, { types: type === 'all' ? p.types : [type], open24 }),
-    [data, near?.lat, near?.lng, type, open24],
+    () => fromHere(data?.items ?? [], near, { types: type === 'all' ? p.types : [type], open24, at: kyivNow().minute }),
+    // Порядок відчинених оновлюється разом із годинником кожні пів години.
+    [data, near?.lat, near?.lng, type, open24, Math.floor(kyivNow().minute / 30)],
   );
   const fits = useMemo(() => list.filter((x) => !service || x.services?.includes(service)), [list, service]);
   useTick(30_000);
@@ -99,6 +104,11 @@ export function PointsView(p: Props) {
   const pickOnMap = (id: string) => {
     setActive(id);
     setShown((n) => Math.max(n, items.findIndex((x) => x.id === id) + 1));
+    // На телефоні рядок із годинами й телефоном лежить далеко під мапою: ведемо до нього.
+    if (!matchMedia('(min-width: 75rem)').matches)
+      requestAnimationFrame(() =>
+        document.querySelector('.lst > li.on')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
+      );
   };
 
   return (
@@ -197,7 +207,7 @@ export function PointsView(p: Props) {
                 </div>
               )
             ) : (
-              d.loading ? <div class="wait"><Skeleton lines={10} /></div> : <p class="muted">Переліку на пристрої ще немає. Він збережеться, щойно буде зв’язок.</p>
+              d.loading ? <div class="wait"><Skeleton lines={10} /></div> : <p class="muted">Переліку на пристрої ще немає. Він збережеться після першого вдалого завантаження.</p>
             )}
             {data && <OnDevice url={url} fetchedAt={kept.fetchedAt} count={data.items.length} whole={isWhole(data)} />}
             <Prov data={kept.data} fetchedAt={kept.fetchedAt} fromCache={kept.fromCache} />

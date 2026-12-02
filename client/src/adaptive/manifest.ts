@@ -29,6 +29,7 @@ export const RESOURCES: Record<string, Resource> = Object.fromEntries(
     page('page-home'),
     page('page-outage'),
     page('page-points'),
+    page('page-medical'),
     page('page-help'),
     page('page-appeal'),
     page('page-status'),
@@ -236,12 +237,12 @@ export const OPERATIONS: Record<OperationId, Operation> = {
       },
       {
         id: 'art',
-        title: 'Анімований статус та ілюстрація',
+        title: 'Смуга доби',
         weight: 1,
         critical: false,
         needs: ['home-extras'],
       },
-      { id: 'map', title: 'Мінімапа', weight: 1.5, critical: false, needs: ['map-js', 'map-css'] },
+      { id: 'map', title: 'Мапа пунктів поруч', weight: 1.5, critical: false, needs: ['map-js', 'map-css'] },
       {
         id: 'decor',
         title: 'Повне оформлення',
@@ -287,10 +288,10 @@ export const OPERATIONS: Record<OperationId, Operation> = {
   medical: op({
     id: 'medical',
     title: 'Медичні точки',
-    resources: [...SHELL, 'page-points', ...DECOR, 'map-js', 'map-css'],
+    resources: [...SHELL, 'page-medical', ...DECOR, 'map-js', 'map-css'],
     apiRequests: [{ id: 'points', fullBytes: 3800, liteBytes: 3800, mandatory: true }],
     functions: [
-      { id: 'list', title: 'Список і телефони', weight: 5, critical: true, needs: ['page-points'] },
+      { id: 'list', title: 'Список і телефони', weight: 5, critical: true, needs: ['page-medical'] },
       { id: 'map', title: 'Мапа', weight: 2, critical: false, needs: ['map-js', 'map-css'] },
       {
         id: 'decor',

@@ -30,6 +30,7 @@ import type {
   ResponseReceipt,
   ResponseState,
 } from './contract.ts';
+import { matchesAddress } from './address-search.ts';
 import { nextSeq, type DB } from './db.ts';
 import { canonical, requestHash, withIdempotency, type Stored } from './idempotency.ts';
 import { KeyedLimiter, TokenBucket } from './limits.ts';
@@ -207,7 +208,7 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance & { sim: 
     reply.header('permissions-policy', 'camera=(), microphone=(), geolocation=(self)');
     reply.header(
       'content-security-policy',
-      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
+      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; " +
         "font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; " +
         "base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     );
@@ -306,7 +307,7 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance & { sim: 
       demo: true,
       source: 'Вигадані адреси',
       updatedAt: seededAt(),
-      items: all.filter((a) => a.label.toLowerCase().includes(q)).slice(0, q ? 12 : 100),
+      items: all.filter((a) => matchesAddress(a.label, q)).slice(0, q ? 12 : 100),
     };
   });
 
@@ -341,10 +342,12 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance & { sim: 
     if (!q.success) return bad(reply, fieldErrors(q.error));
     const { type, near, fields, open24, limit, offset } = q.data;
     const items = sortNear(loadPoints(type, !!open24), near);
-    reference(reply, 300);
+    // Точне місце людини не має осідати в жодному кеші, навіть у HTTP-кеші браузера.
+    if (near) priv(reply);
+    else reference(reply, 300);
     const page: PointsPage = {
       demo: true,
-      source: 'Seed-дані прототипу',
+      source: 'Вигадані дані прототипу',
       updatedAt: seededAt(),
       total: items.length,
       limit,
@@ -409,7 +412,7 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance & { sim: 
     reference(reply, 0);
     const page: HelpPage = {
       demo: true,
-      source: 'Seed-дані прототипу',
+      source: 'Вигадані дані прототипу',
       updatedAt: seededAt(),
       ...r,
       limit: q.data.limit,
@@ -438,10 +441,11 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance & { sim: 
         ];
     if (q.data.near) fields = [...fields, 'distanceKm'];
     const points = sortNear(loadPoints(['resilience']), q.data.near).slice(0, lite ? 3 : 12);
-    reference(reply, 0);
+    if (q.data.near) priv(reply);
+    else reference(reply, 0);
     const b: Bootstrap = {
       demo: true,
-      source: 'Seed-дані прототипу',
+      source: 'Вигадані дані прототипу',
       updatedAt: seededAt(),
       queues: outages.queues(),
       outage: q.data.queue ? outages.schedule(q.data.queue, now()) : null,
@@ -855,6 +859,14 @@ export async function buildApp(o: AppOptions): Promise<FastifyInstance & { sim: 
 
   // ------------------------------------------------------------------ керування стендом
   if (o.simControl) {
+    // Керування імітацією приймається лише з цього ж комп'ютера. Локальний тунель підключається
+    // з 127.0.0.1, тому перевіряється й адреса клієнта з X-Forwarded-For (`req.ip`, trustProxy).
+    // Маршрут береться знайдений маршрутизатором, а не сирий URL: `/api/%5Fsim` веде туди ж.
+    const local = (a: string | undefined) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(a ?? '');
+    app.addHook('onRequest', async (req, reply) => {
+      if (req.routeOptions.url === '/api/_sim' && !(local(req.socket.remoteAddress) && local(req.ip)))
+        return reply.code(404).send({ error: 'not_found', message: 'Не знайдено.' });
+    });
     app.post('/api/_sim', async (req) => {
       const { resetStats, ...patch } = (req.body ?? {}) as Partial<SimConfig> & {
         resetStats?: boolean;

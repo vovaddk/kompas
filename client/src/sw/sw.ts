@@ -233,6 +233,18 @@ async function reference(
   return fromCache(hit);
 }
 
+// Натискання на нагадування відкриває вже відкритий застосунок або графік.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    (async () => {
+      const open = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
+      if (open) return void (await open.focus());
+      await self.clients.openWindow(`${__SW_BASE__}/svitlo`);
+    })(),
+  );
+});
+
 self.addEventListener('fetch', (e) => {
   const cat = categorize(e.request, self.location.origin, __SW_BASE__);
   if (cat.kind === 'navigation') e.respondWith(shell(e.request));

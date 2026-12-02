@@ -3,7 +3,8 @@
   font-family: 'Geologica VP';
   src: url('../assets/geologica-poster.woff2') format('woff2');
   font-weight: 300 800;
-  font-display: swap;
+  /* optional: шрифт без зв'язку вже в кеші, а на першому візиті текст не перестрибує після його приходу (CLS). */
+  font-display: optional;
 }
 html[data-decor] { --font: 'Geologica VP', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; }
 html[data-decor] body { font-family: var(--font); letter-spacing: -0.012em; }

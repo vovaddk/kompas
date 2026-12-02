@@ -11,7 +11,8 @@ import { useStore } from '../core/store.ts';
 import { outbox, sync } from '../core/sync-runtime.ts';
 import { asOf, duration } from '../core/time.ts';
 import { saveStatus } from '../sync/appeal-status.ts';
-import { cancel, enqueueSupplement, release, resolveConflict, retry } from '../sync/outbox.ts';
+import { navigate } from '../core/router.ts';
+import { cancel, enqueueSupplement, release, resolveConflict, retry, toDraft } from '../sync/outbox.ts';
 import type { OutboxOp } from '../sync/types.ts';
 import { Answers, answersOf, Due, Lookup } from '../ui/Answer.tsx';
 import { Icon } from '../ui/icons.tsx';
@@ -152,10 +153,17 @@ function OpActions({ op, onChange }: { op: OutboxOp; onChange?: () => void }) {
             Подати
           </button>
         )}
-        {op.status === 'error' && (
-          <button class="btn" type="button" onClick={() => void retry(op.id).then(() => sync(true))}>
-            Спробувати ще раз
+        {op.status === 'error' && op.kind === 'appeal' && op.body ? (
+          // Той самий зміст сервер відхилить знову: відкриваємо форму з текстом і зауваженнями.
+          <button class="btn primary" type="button" onClick={() => void toDraft(op.id).then((ok) => ok && navigate('/zvernennia/nove'))}>
+            Виправити
           </button>
+        ) : (
+          op.status === 'error' && (
+            <button class="btn" type="button" onClick={() => void retry(op.id).then(() => sync(true))}>
+              Спробувати ще раз
+            </button>
+          )
         )}
         {cancellable && (
           <button

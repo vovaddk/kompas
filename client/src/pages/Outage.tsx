@@ -79,6 +79,7 @@ export default function Outage() {
     <div class="stack-l">
       <PowerPanel
         schedule={d.data}
+        fetchedAt={d.fetchedAt}
         loading={!!s.queue && !d.data && d.loading}
         strip={s.queue && scale.status === 'ready' ? scale.mod.DayStrip : null}
         list

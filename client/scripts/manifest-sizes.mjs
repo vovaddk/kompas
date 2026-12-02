@@ -56,6 +56,7 @@ const sizes = {
   'page-home': js('src/pages/Home.tsx'),
   'page-outage': js('src/pages/Outage.tsx'),
   'page-points': js('src/pages/Points.tsx'),
+  'page-medical': js('src/pages/Medical.tsx'),
   'page-help': js('src/pages/Help.tsx'),
   'page-appeal': js('src/pages/Appeal.tsx'),
   'page-status': js('src/pages/Appeals.tsx'),

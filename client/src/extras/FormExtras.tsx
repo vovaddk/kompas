@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { AddressList, AppealCategory, DemoAddress } from '../../../server/src/contract.ts';
-import { apiGet } from '../core/api.ts';
+import type { AppealCategory, DemoAddress } from '../../../server/src/contract.ts';
+import { searchAddresses } from '../core/addresses.ts';
 import { Note } from '../ui/parts.tsx';
 
 export { Art as BlockArt } from './art.tsx';
@@ -16,7 +16,7 @@ const HINTS: Record<AppealCategory, string> = {
 };
 export const CategoryHints = ({ category }: { category: AppealCategory }) => <Note kind="info">{HINTS[category]}</Note>;
 
-/** Автопідказка адрес. Працює лише в повному режимі: кожен запит коштує трафіку. */
+/** Автопідказка адрес у повному режимі. Шукає на пристрої: набраний текст звернення нікуди не йде. */
 export function AddressSuggest({ value, onPick }: { value: string; onPick: (v: string) => void }) {
   const [items, setItems] = useState<DemoAddress[]>([]);
   useEffect(() => {
@@ -24,8 +24,8 @@ export function AddressSuggest({ value, onPick }: { value: string; onPick: (v: s
     if (q.length < 3) return setItems([]);
     let live = true;
     const t = setTimeout(() => {
-      apiGet<AddressList>(`/api/addresses?q=${encodeURIComponent(q)}`, { quiet: true }).then(
-        (r) => live && setItems(r.data.items.filter((a) => a.label !== value).slice(0, 4)),
+      searchAddresses(q, 5).then(
+        (r) => live && setItems(r.filter((a) => a.label !== value).slice(0, 4)),
         () => live && setItems([]),
       );
     }, 400);

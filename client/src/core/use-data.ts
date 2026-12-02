@@ -26,6 +26,8 @@ export function useData<T>(path: string | null, o: { poll?: boolean } = {}): Rem
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!!path);
   const seq = useRef(0);
+  // Для якого шляху стоять дані й прапорець завантаження: на першому кадрі після зміни адреси — ще для старого.
+  const settledFor = useRef<string | null>(null);
 
   const load = useCallback(
     async (policy?: CachePolicy) => {
@@ -42,7 +44,10 @@ export function useData<T>(path: string | null, o: { poll?: boolean } = {}): Rem
         if (my !== seq.current) return;
         setError(e instanceof ApiFailure ? e.message : 'Не вдалося завантажити дані.');
       } finally {
-        if (my === seq.current) setLoading(false);
+        if (my === seq.current) {
+          settledFor.current = path;
+          setLoading(false);
+        }
       }
     },
     [path],
@@ -92,7 +97,7 @@ export function useData<T>(path: string | null, o: { poll?: boolean } = {}): Rem
     data: res?.data ?? null,
     fetchedAt: res?.fetchedAt ?? null,
     fromCache: res?.fromCache ?? false,
-    loading,
+    loading: loading || (!!path && settledFor.current !== path),
     error,
     reload: useCallback(() => void load('network-first'), [load]),
   };

@@ -68,6 +68,11 @@ export default function Appeal() {
           f.setValues({ ...EMPTY, ...(d.values as Record<K, string>) });
           if (d.attachment) setFile({ name: d.attachment.name, blob: d.attachment.blob, original: d.attachment.blob.size, compressed: false });
           setDraftAt(d.updatedAt);
+          // Повернене на виправлення: зауваження сервера одразу біля полів.
+          if (d.errors) {
+            f.serverErrors(d.errors);
+            if (!keep) void db().then((x) => x.delete('drafts', DRAFT_ID));
+          }
         }
       })
       .catch(() => undefined)
@@ -368,7 +373,8 @@ function Submitted({ opId, onNew }: { opId: string; onNew: () => void }) {
   );
 }
 
-const STEP_ICON = ['device', 'clock', 'send', 'check'];
+// Недосягнутий етап — порожнє коло: сіра галочка читалася б як уже пройдений.
+const STEP_ICON = ['device', 'clock', 'send', 'ring'];
 
 /** Номер є лише у відповіді сервера, тому цей блок з'являється тільки після підтвердження. */
 function TicketNumber({ number, code }: { number: string; code?: string }) {

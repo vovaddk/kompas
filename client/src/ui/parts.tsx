@@ -1,9 +1,9 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useId, useState } from 'preact/hooks';
-import type { AddressList, DemoAddress, Provenance } from '../../../server/src/contract.ts';
+import type { DemoAddress, Provenance } from '../../../server/src/contract.ts';
 import { MODE_LABEL } from '../adaptive/config.ts';
-import { apiGet } from '../core/api.ts';
 import { OP_STATUS } from '../core/content.ts';
+import { searchAddresses } from '../core/addresses.ts';
 import { allows, override, runtime } from '../core/runtime.ts';
 import { chooseAddress, patchSettings, settings, type SavedAddress } from '../core/settings.ts';
 import { useStore } from '../core/store.ts';
@@ -93,7 +93,7 @@ export function LoadError({ error, hasData, onRetry }: { error: string | null; h
   if (!error) return null;
   return (
     <Note kind={hasData ? 'off' : 'err'} role="status">
-      <span>{hasData ? `Не вдалося оновити: ${error} Показано останню збережену копію.` : error}</span>
+      <span>{hasData ? 'Оновити не вдалося. Показано копію, отриману раніше.' : error}</span>
       <button class="btn" type="button" onClick={onRetry}>
         <Icon name="sync" /> Спробувати ще раз
       </button>
@@ -118,9 +118,9 @@ export function AddressPicker({ onDone, focus }: { onDone?: () => void; focus?: 
       return;
     }
     const t = setTimeout(() => {
-      apiGet<AddressList>(`/api/addresses?q=${encodeURIComponent(q.trim())}`).then(
-        (r) => {
-          setFound(r.data.items);
+      searchAddresses(q).then(
+        (items) => {
+          setFound(items);
           setError(null);
         },
         (e: Error) => setError(e.message),
@@ -132,6 +132,8 @@ export function AddressPicker({ onDone, focus }: { onDone?: () => void; focus?: 
     chooseAddress(a);
     setQ('');
     onDone?.();
+    // Фокус не має падати на body: переходимо до відповіді про світло.
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('main h1')?.focus());
   };
   return (
     <div class="stack">

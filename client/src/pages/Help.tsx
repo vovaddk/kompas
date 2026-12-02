@@ -348,7 +348,7 @@ function Create({ onClose }: { onClose: () => void }) {
         )}
         <p class="actions">
           <button class="btn primary big" type="submit" disabled={busy}>
-            <Icon name="send" /> {busy ? 'Надсилається…' : 'Опублікувати запит'}
+            <Icon name="send" /> {busy ? 'Надсилається…' : 'Створити запит'}
           </button>
           <button class="btn" type="button" onClick={onClose}>
             Закрити

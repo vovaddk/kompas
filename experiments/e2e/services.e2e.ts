@@ -64,7 +64,7 @@ test('запит на допомогу: відгук, домовленість, 
   await a.getByLabel(/Подробиці/).fill('На дві години ввечері.');
   await a.locator('#help-settlement').fill('Стрий');
   await a.locator('#help-contact').fill('p@demo.test');
-  await a.getByRole('button', { name: 'Опублікувати запит' }).click();
+  await a.locator('form').getByRole('button', { name: 'Створити запит' }).click();
   await expect(a.getByText(/Прийнято сервером № ДП-/)).toBeVisible({ timeout: 15_000 });
   await a.getByRole('button', { name: 'Закрити', exact: true }).click();
 

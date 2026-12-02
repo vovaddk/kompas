@@ -99,8 +99,11 @@ export function step(prev: ControllerState, i: StepInput): StepResult {
   if (i.choice !== 'auto' && selection.kind === 'online') {
     const of = evaluations.filter((e) => e.candidate.mode === i.choice);
     const ok = of.filter((e) => e.Fcrit === 1 && i.x.C.value !== false);
+    // Людина обрала режим за описом («Повний: мапа, ілюстрації»), тож беремо його найповніший варіант,
+    // а між рівними за функціональністю — дешевший за J.
+    const topF = Math.max(...ok.map((e) => e.F));
     const best = argmin(
-      ok.map((e) => ({ ...e, feasible: true })),
+      ok.filter((e) => e.F >= topF - 1e-9).map((e) => ({ ...e, feasible: true })),
       current?.id ?? null,
     );
     const chosen = best && evaluations.find((e) => e.candidate.id === best.candidate.id);

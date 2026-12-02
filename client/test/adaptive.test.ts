@@ -364,6 +364,10 @@ describe('цикл керування', () => {
     const back = step(off.state, input({ now: 100_200 }));
     expect(back.applied.candidate.mode).not.toBe('offline');
   });
+  it('ручний «Повний» бере найповніший варіант, навіть коли важке дорожче', () => {
+    const r = step(initialController(), input({ op: 'home', choice: 'full', x: state({ B: known(0.5), L: known(500) }) }));
+    expect(r.applied.candidate.id).toBe('full');
+  });
   it('ручний вибір має пріоритет, але не тоді, коли API недоступний', () => {
     expect(step(initialController(), input({ choice: 'economy' })).applied.candidate.mode).toBe(
       'economy',

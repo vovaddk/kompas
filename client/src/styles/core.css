@@ -112,7 +112,7 @@ html { font-size: 106.25%; line-height: 1.5; -webkit-text-size-adjust: 100%; scr
 body { margin: 0; background: var(--paper); color: var(--ink); caret-color: var(--blue); }
 ::selection { background: #1446c8; color: #fff; }
 h1, h2, h3 { line-height: 1; margin: 0; text-wrap: balance; }
-h1 { overflow-wrap: anywhere; font-size: clamp(2.2rem, 11vw, 5.4rem); font-weight: 800; letter-spacing: -0.052em; line-height: 0.94; scroll-margin-top: 6rem; }
+h1 { overflow-wrap: anywhere; hyphens: auto; font-size: clamp(2.2rem, 11vw, 5.4rem); font-weight: 800; letter-spacing: -0.052em; line-height: 0.94; scroll-margin-top: 6rem; }
 h2 { font-size: clamp(1.75rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: -0.045em; }
 h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
 h1:focus, main:focus { outline: none; }
@@ -164,7 +164,7 @@ b, strong { font-weight: 700; }
 .lamp.bad { background: #e5352c; box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* Шапка плаката: назва, адреса, меню. Лежить на полі сторінки. */
-.mast { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: 1rem max(var(--pad), calc(50% - 42rem)) 0.4rem; }
+.mast { position: relative; z-index: 3; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: 1rem max(var(--pad), calc(50% - 42rem)) 0.4rem; }
 .mast-addr { text-align: end; font-size: 0.9rem; line-height: 1.35; }
 .mast-addr { min-width: 0; }
 .mast-addr > span { display: block; text-wrap: balance; }
@@ -357,7 +357,10 @@ textarea.input { min-height: 9.5rem; resize: vertical; }
 .day-list .small { font-weight: 500; font-size: 1rem; }
 .slots { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .slots li { padding: 0.3rem 0.8rem; border: 2px solid var(--rule); font-weight: 600; background: var(--f); }
-.slots li.past { border-color: var(--line); font-weight: 400; text-decoration: line-through; }
+.slots li.past { border-color: var(--line); font-weight: 400; opacity: 0.62; }
+/* Копія поза TTL: поле втрачає насиченість, а вік стоїть біля відповіді. */
+.power[data-stale] { filter: saturate(0.45); }
+.power-age { font-weight: 700; margin-top: -0.4rem; }
 .slots li.now { background: var(--key); color: var(--on-key); }
 .power > :is(.strip, .strip-hold) { min-height: 10.6rem; padding-top: 2.5rem; }
 .power-foot { min-height: 3.7rem; padding-top: 0.6rem; }
@@ -434,11 +437,11 @@ html[data-power='off'] .stage { --card: #141d36; --c-ink: #f1f4fd; --c-ink2: #a9
 .fcard { --ink: var(--c-ink); --ink-2: var(--c-ink2); --line: var(--c-line); --rule: var(--c-ink); --link: var(--c-blue); --blue: var(--c-blue); --blue-soft: var(--c-soft); --sunken: var(--c-soft); --surface: var(--card); --raised: var(--card); --paper: var(--card); --focus: var(--c-blue); --control: var(--c-ink2); color: var(--ink); min-width: 0; }
 .stage.has-map .fcard { background: var(--card); border-radius: 22px; box-shadow: var(--c-sh); }
 .stage-top { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
-.srch { display: flex; gap: 0.7rem; align-items: center; min-height: 3.4rem; padding: 0.2rem 1.1rem; font-weight: 500; flex: 1 1 100%; }
-.srch > span { min-width: 0; line-height: 1.2; text-wrap: balance; }
+.srch { display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; align-items: center; min-height: 3.4rem; padding: 0.2rem 1.1rem; font-weight: 500; flex: 1 1 100%; }
+.srch > span { min-width: 0; flex: 1 1 8rem; line-height: 1.2; text-wrap: balance; }
 .srch .icon { color: var(--link); }
 .srch .btn.quiet { margin-inline-start: auto; padding-inline: 0.4rem; min-height: 2.75rem; font-weight: 600; }
-.pills { display: flex; gap: 0.55rem; flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: 3px var(--pad); scrollbar-width: none; flex: 1 0 calc(100% + 2 * var(--pad)); }
+.pills { display: flex; gap: 0.55rem; flex-wrap: nowrap; overflow-x: auto; mask-image: linear-gradient(90deg, #000 calc(100% - 2.2rem), transparent); margin-inline: calc(var(--pad) * -1); padding: 3px var(--pad); scrollbar-width: none; flex: 1 0 calc(100% + 2 * var(--pad)); }
 .pill-b { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 99px; background: var(--card); color: var(--c-ink); box-shadow: 0 0 0 1.5px var(--c-line); font-weight: 550; font-size: 0.94rem; white-space: nowrap; text-decoration: none; cursor: pointer; flex: none; }
 .stage.has-map .pill-b { box-shadow: var(--c-sh); }
 .pill-b:hover { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -637,7 +640,18 @@ html:not([data-mode='full']) *, html:not([data-mode='full']) ::before, html:not(
   :is(.check, .opt) input { appearance: auto; }
   .lamp, .filled i span.on { forced-color-adjust: none; }
   .chip[aria-pressed='true'], .chip:has(input:checked), .nav a[aria-current], .opt:has(input:checked) { outline: 2px solid Highlight; }
+  /* Посилання в шапці не має рамки кнопки: вона перекреслювала адресу. */
+  .mast-addr .btn.quiet { border-color: transparent; }
+  /* Шкали й позначка «зараз» несуть зміст кольором: система їх не перефарбовує. */
+  .strip, .strip-row i, .strip-now, .now-c, .gauge { forced-color-adjust: none; }
 }
+/* Адреса вже стоїть у пошуку сторінки: удруге в шапці вона не потрібна. */
+:root:has(.srch) .mast-addr > span { display: none; }
+/* Світла немає: мапа темнішає разом із полем, як велить DESIGN.md. */
+:root[data-power='off'] .map, .stage:has(.now-c[data-state='off']) .map { filter: brightness(0.74) saturate(0.8); }
+/* Збільшений текст: підписи меню не налазять один на одного. */
+.nav li { min-width: 0; }
+.nav a { min-width: 0; overflow-wrap: anywhere; text-align: center; }
 @media print { .nav, .top, .skip { display: none; } }
 
 /* Найближче укриття: рядок-посилання під списком пунктів. */

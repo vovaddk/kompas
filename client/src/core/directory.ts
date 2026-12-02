@@ -1,4 +1,5 @@
 import type { LatLng, Point, PointsPage, PointType } from '../../../server/src/contract.ts';
+import { openState } from './hours.ts';
 import { km } from './places.ts';
 
 /**
@@ -30,7 +31,8 @@ export const keepUrls = (queue: string | null): string[] => [
   HELP_URL,
 ];
 
-type Filter = { types?: readonly PointType[]; open24?: boolean };
+/** at — хвилина доби за Києвом: відчинені тоді пункти стоять перед зачиненими. */
+type Filter = { types?: readonly PointType[]; open24?: boolean; at?: number };
 export type Near = Partial<Point>;
 
 /** Найближчі спершу. Без точки відліку лишається порядок сервера; пункт без координат стоїть у кінці. */
@@ -42,7 +44,9 @@ export function fromHere(items: readonly Near[], near: LatLng | null, f: Filter 
       const d = p.lat === undefined || p.lng === undefined ? NaN : km(near, p as LatLng);
       return Number.isFinite(d) ? { p: { ...p, distanceKm: Math.round(d * 10) / 10 }, d } : { p, d: Infinity };
     })
-    .sort((a, b) => (a.d === b.d ? 0 : a.d - b.d))
+    .map((x) => ({ ...x, shut: f.at !== undefined && openState(x.p.hours, x.p.is24x7, f.at)?.open === false ? 1 : 0 }))
+    // Спершу відчинені, далі за відстанню: зачинений найближчий пункт не допоможе зараз.
+    .sort((a, b) => a.shut - b.shut || (a.d === b.d ? 0 : a.d - b.d))
     .map((x) => x.p);
 }
 

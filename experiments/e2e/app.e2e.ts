@@ -226,6 +226,8 @@ test.describe('критична операція', () => {
       'Чернетка за згодою має відновитися.',
     );
     await page.getByRole('button', { name: 'Видалити локальні дані' }).click();
+    // Позначка зникає лише після того, як IndexedDB підтвердила видалення.
+    await expect(page.getByTestId('draft')).toHaveCount(0);
     await page.reload();
     await expect(page.getByLabel(/Опис проблеми/)).toHaveValue('');
   });
@@ -276,7 +278,7 @@ test.describe('критична операція', () => {
     await page.getByLabel(/Подробиці/).fill('На два дні для двох людей.');
     await page.getByLabel(/Населений пункт/).fill('Стрий');
     await page.getByLabel(/Контакт/).fill('p@demo.test');
-    await page.getByRole('button', { name: 'Опублікувати запит' }).click();
+    await page.locator('form').getByRole('button', { name: 'Створити запит' }).click();
     await expect(page.getByText(/Прийнято сервером № ДП-/)).toBeVisible({ timeout: 15_000 });
   });
 

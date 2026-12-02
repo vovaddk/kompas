@@ -552,3 +552,31 @@ describe('база попередньої версії', () => {
     rmSync(dir, { recursive: true });
   });
 });
+
+describe('пошук адреси й приватність запитів', () => {
+  it('шукає за словами, без «вул.» і розділових знаків', async () => {
+    const { matchesAddress } = await import('../src/address-search.ts');
+    expect(matchesAddress('Львів, вул. Калинова, 12', 'львів калинова')).toBe(true);
+    expect(matchesAddress('Львів, вул. Калинова, 12', 'вулиця Калинова 12')).toBe(true);
+    expect(matchesAddress('Львів, вул. Калинова, 12', 'Калин')).toBe(true);
+    expect(matchesAddress('Львів, вул. Калинова, 12', 'Стрий Калинова')).toBe(false);
+  });
+  it('запит із точними координатами не кешується', async () => {
+    expect((await app.inject('/api/points?near=49.83039,24.02047&limit=1')).headers['cache-control']).toBe('no-store');
+    expect((await app.inject('/api/bootstrap?near=49.83039,24.02047')).headers['cache-control']).toBe('no-store');
+    expect((await app.inject('/api/points?limit=1')).headers['cache-control']).toMatch(/public/);
+  });
+});
+
+describe('керування стендом', () => {
+  it('приймає запит лише з цього комп’ютера', async () => {
+    expect((await app.inject({ method: 'POST', url: '/api/_sim', payload: {} })).statusCode).toBe(200);
+  });
+
+  it('не пускає через локальний тунель і закодований шлях', async () => {
+    const far = { 'x-forwarded-for': '203.0.113.5' };
+    for (const url of ['/api/_sim', '/api/%5Fsim', '/api/_sim?x=1'])
+      for (const method of ['GET', 'POST'] as const)
+        expect((await app.inject({ method, url, payload: method === 'POST' ? {} : undefined, headers: far })).statusCode, `${method} ${url}`).toBe(404);
+  });
+});

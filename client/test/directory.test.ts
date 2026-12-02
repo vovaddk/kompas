@@ -64,3 +64,18 @@ describe('довідник на пристрої', () => {
     }
   });
 });
+
+describe('відчинені спершу', () => {
+  it('зачинений найближчий стоїть після відчиненого дальшого', async () => {
+    const { fromHere } = await import('../src/core/directory.ts');
+    const at = { lat: 49.84, lng: 24.03 };
+    const list = [
+      { id: 'near-closed', type: 'resilience' as const, hours: '09:00–18:00', is24x7: false, lat: 49.841, lng: 24.031 },
+      { id: 'far-open', type: 'resilience' as const, hours: 'цілодобово', is24x7: true, lat: 49.9, lng: 24.1 },
+    ];
+    // 21:00 — перший уже зачинений.
+    expect(fromHere(list, at, { at: 21 * 60 }).map((x) => x.id)).toEqual(['far-open', 'near-closed']);
+    expect(fromHere(list, at, { at: 12 * 60 }).map((x) => x.id)).toEqual(['near-closed', 'far-open']);
+    expect(fromHere(list, at).map((x) => x.id)).toEqual(['near-closed', 'far-open']);
+  });
+});

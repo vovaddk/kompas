@@ -45,17 +45,18 @@ async function open(page: Page, url: string) {
 test('В1: файл сторінки зник після випуску — оновлення пропонується на місці й рятує', async ({ page, site }) => {
   await open(page, `${site.url}/`);
   site.deploy();
-  await page.getByRole('link', { name: /Пункти/ }).first().click();
+  // «Медицина» не входить до precache: її файл є лише на сервері.
+  await page.getByRole('link', { name: 'Медицина' }).first().click();
   const update = page.getByRole('main').getByRole('button', { name: 'Оновити застосунок' });
   await expect(update).toBeVisible({ timeout: 15_000 });
   await update.click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Пункти допомоги' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 1, name: 'Медицина' })).toBeVisible({ timeout: 15_000 });
 });
 
 test('В1: без зв’язку оновлення не обіцяємо', async ({ page, site, context }) => {
   await open(page, `${site.url}/`);
   await context.setOffline(true);
-  await page.getByRole('link', { name: /Пункти/ }).first().click();
+  await page.getByRole('link', { name: 'Медицина' }).first().click();
   await expect(page.getByText('Ця сторінка ще не збережена на пристрої')).toBeVisible();
   await expect(page.getByRole('main').getByRole('button', { name: 'Оновити застосунок' })).toHaveCount(0);
 });

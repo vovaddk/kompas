@@ -16,9 +16,9 @@ const prefix = base.replace(/\/$/, '');
 type ManifestEntry = { file: string; css?: string[]; imports?: string[]; dynamicImports?: string[]; isEntry?: boolean };
 
 /** Сторінки сценаріїв А, Б, В та графік: кешуються одразу, бо мають відкриватися без зв'язку. */
-const PRECACHE_PAGES = ['Home', 'Outage', 'Appeal', 'Appeals', 'Reference', 'Minimum'].map((p) => `src/pages/${p}.tsx`);
+const PRECACHE_PAGES = ['Home', 'Outage', 'Appeal', 'Appeals', 'Reference', 'Minimum', 'More', 'Points'].map((p) => `src/pages/${p}.tsx`);
 /** Решта сторінок дозавантажується у фоні лише в повному режимі, коли канал це дозволяє. */
-const WARM_PAGES = ['Points', 'Karta', 'Medical', 'Help', 'More', 'Settings'].map((p) => `src/pages/${p}.tsx`);
+const WARM_PAGES = ['Karta', 'Medical', 'Help', 'Settings'].map((p) => `src/pages/${p}.tsx`);
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

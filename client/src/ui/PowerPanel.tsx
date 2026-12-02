@@ -1,7 +1,8 @@
 import type { ComponentChildren, ComponentType } from 'preact';
 import type { OutageInterval, OutageSchedule } from '../../../server/src/contract.ts';
 import { powerNow } from '../core/outage.ts';
-import { dayTitle, duration, hhmm, kyivNow } from '../core/time.ts';
+import { TTL_MS } from '../adaptive/config.ts';
+import { asOf, dayTitle, duration, hhmm, kyivNow } from '../core/time.ts';
 import { useTick } from './parts.tsx';
 import { useField, type PowerState } from './use-field.ts';
 
@@ -34,7 +35,7 @@ export function answer(schedule: OutageSchedule | null): Answer | null {
     p.state === 'off'
       ? 'Світло має з’явитися'
       : p.state === 'maybe'
-        ? coming === 'outage' ? 'Відключення' : 'Ймовірний період скінчиться'
+        ? coming === 'outage' ? 'Відключення' : 'Можливе відключення мине'
         : coming === 'possible' ? 'Можливе відключення' : 'Наступне відключення';
   const next = p.next && (p.state !== 'on' || coming === 'possible') ? p.next : null;
   const day = !next || next.day === date ? '' : next.day === schedule.days[i + 1]?.date ? 'завтра ' : `${dayTitle(next.day).toLowerCase()}, `;
@@ -66,6 +67,8 @@ type Props = {
   /** Джерело й час даних. */
   foot?: ComponentChildren;
   children?: ComponentChildren;
+  /** Коли графік отримано. Копія, старша за TTL, позначається одразу біля відповіді, а не дрібним рядком унизу. */
+  fetchedAt?: number | null;
   /** Заголовок і текст, коли графіка немає й він не завантажується. */
   fallback?: { title: string; text: string };
 };
@@ -74,7 +77,7 @@ type Props = {
  * Плакат: колір поля каже стан ще до читання, шапка застосунку підхоплює його.
  * Каркас один для всіх станів: заголовок не перемонтовується, місце під відповідь і смугу доби зарезервоване.
  */
-export function PowerPanel({ schedule, loading, strip: Strip, noStrip, list, head, before, after, foot, children, fallback }: Props) {
+export function PowerPanel({ schedule, loading, strip: Strip, noStrip, list, head, before, after, foot, children, fallback, fetchedAt }: Props) {
   useTick(30_000);
   const a = answer(schedule);
   const state: PowerState = a?.state ?? (loading ? 'wait' : 'none');
@@ -82,14 +85,17 @@ export function PowerPanel({ schedule, loading, strip: Strip, noStrip, list, hea
   const H = head ? 'h2' : 'h1';
   const pick = !a && !loading && !schedule;
   const title = a ? a.title : loading ? 'Світло…' : schedule ? 'Графіка немає' : (fallback?.title ?? '');
+  // Формула (24): поза TTL копія вже не вважається актуальною, хоч і показується.
+  const stale = !!a && !!fetchedAt && Date.now() - fetchedAt > TTL_MS.outages;
   const kind = a?.state === 'off' ? 'two' : a?.state === 'maybe' || (schedule && !a) ? 'long' : pick ? 'pick' : '';
   return (
-    <div class="power sky" data-state={state} aria-busy={loading && !a ? 'true' : undefined}>
+    <div class="power sky" data-state={state} data-stale={stale ? '' : undefined} aria-busy={loading && !a ? 'true' : undefined}>
       {head}
       {before}
       <H class={`power-title ${kind}`} tabIndex={head ? undefined : -1}>
         {a?.state === 'off' ? <>Світла<br />{' '}немає</> : title}
       </H>
+      {stale && <p class="power-age">За копією від {asOf(fetchedAt!)}: графік міг змінитися.</p>}
       <div class="cnt">
         {a && a.min !== null ? (
           <>
@@ -116,6 +122,7 @@ export function PowerPanel({ schedule, loading, strip: Strip, noStrip, list, hea
                 <li key={x.from} class={x.to <= a.minute ? 'past' : x.from <= a.minute ? 'now' : ''}>
                   {hhmm(x.from)}–{hhmm(x.to)}
                   {x.kind === 'possible' && ' можливе'}
+                  {x.to <= a.minute && <span class="vh">, минуло</span>}
                 </li>
               ))}
             </ul>

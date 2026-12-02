@@ -1,3 +1,4 @@
+import { kyivNow } from '../core/time.ts';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Bootstrap, OutageSchedule, PointsPage } from '../../../server/src/contract.ts';
 import { HELP_CATEGORY } from '../core/content.ts';
@@ -38,8 +39,8 @@ export default function Home() {
   const map = useExtra('map-js');
   const slot = useMapSlot(rich ? map.status : 'off', false);
   const near = s.address;
-  const points = useMemo(() => fromHere(dir.data?.items ?? [], near, { types: ['resilience'] }).slice(0, 12), [dir.data, near?.lat, near?.lng]);
-  const shelter = useMemo(() => (near ? (fromHere(dir.data?.items ?? [], near, { types: ['shelter'] })[0] ?? null) : null), [dir.data, near?.lat, near?.lng]);
+  const points = useMemo(() => fromHere(dir.data?.items ?? [], near, { types: ['resilience'], at: kyivNow().minute }).slice(0, 12), [dir.data, near?.lat, near?.lng]);
+  const shelter = useMemo(() => (near ? (fromHere(dir.data?.items ?? [], near, { types: ['shelter'], at: kyivNow().minute })[0] ?? null) : null), [dir.data, near?.lat, near?.lng]);
   const pointsWait = !dir.data && (dir.loading || !first.current);
   const outage = (s.queue && (data?.outage ?? alone.data)) || null;
   const from = data ? kept : alone;
@@ -97,6 +98,7 @@ export default function Home() {
     <div class="home">
       <PowerPanel
         schedule={outage}
+        fetchedAt={from.fetchedAt}
         loading={!!s.queue && !outage && (d.loading || alone.loading)}
         strip={s.queue && art.status === 'ready' ? art.mod.DayStrip : null}
         noStrip={s.queue ? <Disabled id="home-extras" what="Смуга доби" /> : null}
@@ -121,7 +123,7 @@ export default function Home() {
         foot={prov}
         fallback={
           s.queue
-            ? { title: 'Графіка немає', text: 'Графіка вашої черги на пристрої ще немає. Він з’явиться, щойно буде зв’язок.' }
+            ? { title: 'Графіка немає', text: 'Графіка вашої черги на пристрої ще немає. Він з’явиться після першого вдалого завантаження.' }
             : { title: 'Чи є світло у вас', text: 'Оберіть адресу. Компас покаже графік, найближче тепло, воду й зарядку та передасть звернення навіть за слабкого зв’язку.' }
         }
       >
@@ -208,7 +210,7 @@ export default function Home() {
                 ))}
               </ul>
             ) : (
-              pointsWait ? <div class="wait"><Skeleton lines={6} /></div> : <p class="muted">Переліку пунктів на пристрої ще немає. Він збережеться, щойно буде зв’язок.</p>
+              pointsWait ? <div class="wait"><Skeleton lines={6} /></div> : <p class="muted">Переліку пунктів на пристрої ще немає. Він збережеться після першого вдалого завантаження.</p>
             )}
             {shelterRow}
             {slot.note ?? <Disabled id="map-js" what="Мапа" offline={dir.data ? 'Мапа недоступна без зв’язку, список працює.' : 'Мапа недоступна без зв’язку.'} />}
