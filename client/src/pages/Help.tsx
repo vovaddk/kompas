@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { HelpCategory, HelpInput, HelpKind, HelpPage, HelpReceipt } from '../../../server/src/contract.ts';
 import { ApiFailure, postDirect } from '../core/api.ts';
 import { announce, emit, on } from '../core/bus.ts';
+import { OPEN_CITIES } from '../core/cities.ts';
 import { HELP_CATEGORY, OP_STATUS } from '../core/content.ts';
 import { HELP_URL } from '../core/directory.ts';
 import { useExtra } from '../core/extras.ts';
@@ -37,7 +38,6 @@ export default function Help() {
   const [town, setTown] = useState('');
   const [replying, setReplying] = useState<string | null>(null);
   const home = useStore(settings, (s) => s.address?.settlement ?? null);
-  const spot = useStore(settings, (s) => s.address);
   // Один запит на всі режими: вид, місто й порція відбираються на пристрої, тому перелік відкривається й без зв'язку.
   const d = useData<HelpPage>(HELP_URL);
   const kept = useKept('help', d);
@@ -73,12 +73,26 @@ export default function Help() {
   const slot = useMapSlot(r.mode === 'offline' ? 'off' : map.status);
   const hasMap = slot.show;
   const [active, setActive] = useState<string | null>(null);
+  const [closed, setClosed] = useState<string | null>(null);
+  // Як на «Карті»: без вибраного міста видно всю Україну, місто відкривається краплею або переліком.
+  const choose = (name: string) => {
+    setTown(name);
+    setLimit(PAGE);
+    setReplying(null);
+    setActive(null);
+    setClosed(null);
+  };
+  const opened = OPEN_CITIES.find((c) => c.name === town);
   return (
     <div class={`stage ${hasMap ? 'has-map' : 'flat'}${slot.pending ? ' pending' : ''}`}>
       {hasMap && (
         <div class="map-slot">
           {map.status === 'ready' && rich ? (
-            <map.mod.default points={points} region focus={spot ?? undefined} height="var(--map-h)" label="Мапа запитів" active={active} onPick={setActive} />
+            town ? (
+              <map.mod.default points={points} region focus={opened} height="var(--map-h)" label={`Мапа запитів, ${town}`} active={active} onPick={setActive} />
+            ) : (
+              <map.mod.UkraineMap height="var(--map-h)" onCity={(id) => choose(OPEN_CITIES.find((c) => c.id === id)!.name)} onClosed={setClosed} />
+            )
           ) : (
             <MapHold status={map.status} offline={r.mode === 'offline'} />
           )}
@@ -127,12 +141,18 @@ export default function Help() {
             <Disabled id="photos" what="Фото" />
             {slot.note}
             {!hasMap && <Disabled id="map-js" what="Мапа" />}
+            {closed && (
+              <p class="small" role="status">
+                <b>{closed}</b> ще не відкрито: для цього міста немає вулиць і демо-запитів.
+              </p>
+            )}
             {towns.length > 1 && (
               <div class="field town">
                 <label for="help-town">Де шукати</label>
-                <select id="help-town" class="input" value={town} onChange={(e) => { setTown(e.currentTarget.value); setLimit(PAGE); setReplying(null); }}>
+                <select id="help-town" class="input" value={town} onChange={(e) => choose(e.currentTarget.value)}>
                   <option value="">Усі</option>
                   {home && !towns.includes(home) && <option value={home}>{home}</option>}
+                  {town && town !== home && !towns.includes(town) && <option value={town}>{town}</option>}
                   {towns.map((t) => <option key={t} value={t}>{t}{t === home ? ' (ваша адреса)' : ''}</option>)}
                 </select>
               </div>
