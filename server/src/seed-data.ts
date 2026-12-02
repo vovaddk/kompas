@@ -184,6 +184,15 @@ function makePoint(r: () => number, type: PointType, i: number, p: ReturnType<ty
   };
 }
 
+/**
+ * Справжні адреси, додані на прохання. Окремо від розіграшу, тому наявні адреси не змінюються,
+ * а topUp дописує їх у вже наповнену базу. Черга відключень і графік до них однаково вигадані.
+ */
+const REAL_ADDRESSES: DemoAddress[] = [
+  // Номера 43А в OpenStreetMap немає: точка стоїть посередині вулиці (way 281827104), похибка до 0,4 км.
+  { id: 'adr-smila-paskhalina-43a', label: 'Сміла, вул. Юрія Пасхаліна, 43А', settlement: 'Сміла', queue: '2.1', lat: 49.20061, lng: 31.88463 },
+];
+
 export function makeAddresses(): DemoAddress[] {
   const r = prng(777);
   const out: DemoAddress[] = [];
@@ -202,7 +211,7 @@ export function makeAddresses(): DemoAddress[] {
       });
     }
   }
-  return out;
+  return [...out, ...REAL_ADDRESSES];
 }
 
 type H = [HelpKind, HelpCategory, string, string, boolean, string | null];

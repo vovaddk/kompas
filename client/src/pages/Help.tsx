@@ -37,6 +37,7 @@ export default function Help() {
   const [town, setTown] = useState('');
   const [replying, setReplying] = useState<string | null>(null);
   const home = useStore(settings, (s) => s.address?.settlement ?? null);
+  const spot = useStore(settings, (s) => s.address);
   // Один запит на всі режими: вид, місто й порція відбираються на пристрої, тому перелік відкривається й без зв'язку.
   const d = useData<HelpPage>(HELP_URL);
   const kept = useKept('help', d);
@@ -77,7 +78,7 @@ export default function Help() {
       {hasMap && (
         <div class="map-slot">
           {map.status === 'ready' && rich ? (
-            <map.mod.default points={points} region height="var(--map-h)" label="Мапа запитів" active={active} onPick={setActive} />
+            <map.mod.default points={points} region focus={spot ?? undefined} height="var(--map-h)" label="Мапа запитів" active={active} onPick={setActive} />
           ) : (
             <MapHold status={map.status} offline={r.mode === 'offline'} />
           )}

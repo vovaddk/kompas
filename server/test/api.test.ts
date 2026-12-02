@@ -602,3 +602,19 @@ describe('вигадані волонтери', () => {
     expect(row('help-01')).toEqual(before);
   });
 });
+
+describe('справжні адреси', () => {
+  const id = 'adr-smila-paskhalina-43a';
+  it('Сміла, Пасхаліна 43А знаходиться пошуком', async () => {
+    const r = await app.inject(`/api/addresses?q=${encodeURIComponent('пасхаліна 43а')}`);
+    const items = r.json<{ items: { id: string; settlement: string }[] }>().items;
+    expect(items.map((a) => a.id)).toContain(id);
+  });
+
+  it('topUp дописує її в базу, наповнену раніше', () => {
+    db.prepare('DELETE FROM addresses WHERE id = ?').run(id);
+    topUp(db);
+    const a = db.prepare('SELECT label, settlement, lat, lng FROM addresses WHERE id = ?').get(id);
+    expect(a).toMatchObject({ label: 'Сміла, вул. Юрія Пасхаліна, 43А', settlement: 'Сміла' });
+  });
+});

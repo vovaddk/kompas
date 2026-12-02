@@ -20,10 +20,37 @@ const TEAR = 'M0 10C-26-18-28-32-28-40a28 28 0 0 1 56 0c0 8-2 22-28 50z';
 const M_PER_LAT = 111_200;
 /** Обласний центр: запасний осередок мапи. */
 const HOME: LatLng = { lat: TOWNS[0]![1], lng: TOWNS[0]![2] };
+/** Поле навколо однієї точки, щоб кадр міста не впирався в неї найбільшим масштабом. */
+const spread = (pts: [number, number][]): [number, number][] =>
+  pts.length > 1 ? [] : pts.flatMap(([a, b]) => [[a - 0.006, b - 0.009], [a + 0.006, b + 0.009]] as [number, number][]);
 const km = (a: LatLng, b: LatLng) => (Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos((a.lat * Math.PI) / 180)) * M_PER_LAT) / 1000;
 
 /** Екран, на якому картки лежать над мапою ліворуч і праворуч. */
 const wide = () => matchMedia('(min-width: 75rem)').matches;
+
+/** Вільне від карток поле мапи, у пікселях від її лівого краю. Без карток — запасні відступи. */
+function freeBand(el: HTMLElement): { left: number; right: number } {
+  const w = wide();
+  const box = el.getBoundingClientRect();
+  const stage = el.closest('.stage');
+  const at = (sel: string) => {
+    const r = w ? stage?.querySelector(sel)?.getBoundingClientRect() : undefined;
+    return r && r.width > 0 ? r : undefined;
+  };
+  const l = at('.stage-left');
+  const r = at('.stage-right');
+  return {
+    left: l ? Math.max(45, l.right - box.left + 24) : w ? 500 : 45,
+    right: r ? Math.max(45, box.right - r.left + 24) : w ? Math.min(400, el.offsetWidth * 0.2) : 45,
+  };
+}
+
+/** Місто зі справжніми вулицями поза намальованою областю, у якому лежить точка. */
+const farCity = (p?: Partial<LatLng> | null) => {
+  const c = p?.lat !== undefined && p.lng !== undefined ? cityAt(p as LatLng) : undefined;
+  return c?.far ? c : undefined;
+};
+const middle = ({ box: b }: NonNullable<ReturnType<typeof cityAt>>): LatLng => ({ lat: (b.s + b.n) / 2, lng: (b.w + b.e) / 2 });
 
 /**
  * Мапа на локальній підкладці: жодних тайлів і запитів до сторонніх серверів.
@@ -89,8 +116,15 @@ export default function MapView({ points, center, focus, region, height, label, 
   }, []);
 
   // Місто береться за адресою, а без неї за першою точкою списку.
-  const first = points.find((p) => p.lat !== undefined && p.lng !== undefined);
-  const base: LatLng = center ?? focus ?? (!region && first ? { lat: first.lat!, lng: first.lng! } : HOME);
+  const placed = points.filter((p) => p.lat !== undefined && p.lng !== undefined);
+  const first = placed[0];
+  // Огляд області: підкладка намальована лише для неї, а до далекого міста сотні кілометрів порожнього поля.
+  // Тому точку з далекого міста показуємо кадром цього міста: вибрану, усі точки в ньому або місто адреси.
+  const chosen = placed.find((p) => p.id === active);
+  const lone = first && placed.every((p) => farCity(p)?.id === farCity(first)?.id) ? farCity(first) : undefined;
+  const allNear = placed.length > 0 && placed.every((p) => !farCity(p));
+  const away = !region || center ? undefined : chosen ? farCity(chosen) : (lone ?? (allNear ? undefined : farCity(focus)));
+  const base: LatLng = center ?? (region ? (away ? middle(away) : HOME) : (focus ?? (first ? { lat: first.lat!, lng: first.lng! } : HOME)));
   const where = useRef(base);
   where.current = base;
   // Файл міста не завантажився: показуємо намальоване місто з відповідним підписом.
@@ -153,7 +187,8 @@ export default function MapView({ points, center, focus, region, height, label, 
       // Картки накривають краї: кадр стає у вільне поле між ними.
       const top = w ? 150 : 225;
       const bottom = w ? 60 : Math.max(20, el.offsetHeight - 360);
-      m.fitBounds(box, { paddingTopLeft: [w ? 500 : 45, top], paddingBottomRight: [w ? Math.min(400, el.offsetWidth * 0.2) : 45, bottom], maxZoom, animate: false });
+      const band = freeBand(el);
+      m.fitBounds(box, { paddingTopLeft: [band.left, top], paddingBottomRight: [band.right, bottom], maxZoom, animate: false });
     };
     if (center) {
       // Нова адреса повертає автоматичний кадр.
@@ -173,13 +208,22 @@ export default function MapView({ points, center, focus, region, height, label, 
       L.marker([center.lat, center.lng], { interactive: false, keyboard: false, zIndexOffset: 500, icon: L.divIcon({ className: 'map-me', iconSize: [34, 34] }) }).addTo(g);
       // Кадр охоплює місце користувача й найближчі точки: список уже впорядковано за відстанню.
       refit.current = () => fit(L.latLngBounds([[center.lat, center.lng], ...local.slice(0, 5).map((p): [number, number] => [p.lat!, p.lng!])]), 14.6);
+    } else if (region) {
+      // Інше місто огляду: автоматичний кадр повертається, навіть якщо мапу посували.
+      const key = away?.id ?? '';
+      if (seen.current !== key) moved.current = false;
+      seen.current = key;
+      const inside = near.filter((p) => (away ? inCity(away, p as LatLng) : !farCity(p))).map((p): [number, number] => [p.lat!, p.lng!]);
+      refit.current = () =>
+        away
+          ? fit(L.latLngBounds(inside.length ? [...inside, ...spread(inside)] : boundsOf(away)), 14.6)
+          : fit(L.latLngBounds(inside.length ? inside : BORDER), 11);
     } else {
-      const all = near.map((p): [number, number] => [p.lat!, p.lng!]);
       const town = near.filter((p) => km(base, p as LatLng) < 2.2).map((p): [number, number] => [p.lat!, p.lng!]);
-      refit.current = () => (region ? fit(L.latLngBounds(all.length ? all : BORDER), 11) : fit(L.latLngBounds([[base.lat - 0.006, base.lng - 0.009], [base.lat + 0.006, base.lng + 0.009], ...town]), 14.6));
+      refit.current = () => fit(L.latLngBounds([[base.lat - 0.006, base.lng - 0.009], [base.lat + 0.006, base.lng + 0.009], ...town]), 14.6);
     }
     refit.current();
-  }, [points, center?.lat, center?.lng, region, town?.id]);
+  }, [points, center?.lat, center?.lng, region, town?.id, away?.id]);
 
   // Вибрана точка: синя крапля, картка з назвою, пунктир від адреси.
   useEffect(() => {
@@ -203,7 +247,9 @@ export default function MapView({ points, center, focus, region, height, label, 
     box.append(b, at, line);
     const spot = map.current!.latLngToContainerPoint([p.lat, p.lng]);
     const w = ref.current?.offsetWidth ?? 0;
-    const way = !wide() ? 'top' : spot.x > w * 0.62 ? 'left' : 'right';
+    // Картка йде в той бік, де до сусідньої картки сторінки більше місця.
+    const band = ref.current ? freeBand(ref.current) : { left: 0, right: 0 };
+    const way = !wide() ? 'top' : w - band.right - spot.x < spot.x - band.left ? 'left' : 'right';
     pin.bindTooltip(box, { permanent: true, direction: way, className: 'map-card', offset: way === 'top' ? [0, -48] : [way === 'left' ? -26 : 26, -36] });
     return () => {
       el?.classList.remove('active');

@@ -1,6 +1,6 @@
 type Box = { s: number; w: number; n: number; e: number };
 type Data = { W: number; H: number } & Record<'build' | 'foot' | 'green' | 'main' | 'mid' | 'rail' | 'stream' | 'street' | 'water', string>;
-export type City = { id: string; box: Box; load: () => Promise<Data>; /** Місто поза намальованою областю: оглядової підкладки навколо немає. */ far?: boolean };
+export type City = { id: string; box: Box; load: () => Promise<Data>; /** Місто поза намальованою областю: оглядової підкладки навколо немає. */ far?: boolean; /** Власний запас від краю, якщо справжня адреса лежить біля нього. */ margin?: number };
 
 /**
  * Міста зі справжніми вулицями OpenStreetMap. Кожне є окремим файлом: вантажиться лише місто адреси.
@@ -9,12 +9,13 @@ export type City = { id: string; box: Box; load: () => Promise<Data>; /** Міс
 const CITIES: City[] = [
   { id: 'lviv', box: { s: 49.808, w: 23.985, n: 49.872, e: 24.075 }, load: () => import('./lviv-data.ts') },
   { id: 'khmelnytskyi', box: { s: 49.388, w: 26.942, n: 49.452, e: 27.032 }, load: () => import('./khmelnytskyi-data.ts'), far: true },
-  { id: 'smila', box: { s: 49.195, w: 31.84, n: 49.25, e: 31.93 }, load: () => import('./smila-data.ts'), far: true },
+  // Вул. Юрія Пасхаліна, 43А лежить за 0,6 км від південного краю даних: з типовим запасом там малювалося б вигадане місто.
+  { id: 'smila', box: { s: 49.195, w: 31.84, n: 49.25, e: 31.93 }, load: () => import('./smila-data.ts'), far: true, margin: 0.004 },
 ];
 /** Запас близько кілометра: біля краю справжніх вулиць намальоване місто виглядає цілішим. */
 const MARGIN = 0.009;
 const within = (b: Box, p: { lat: number; lng: number }, m: number) => p.lat > b.s + m && p.lat < b.n - m && p.lng > b.w + m * 1.5 && p.lng < b.e - m * 1.5;
-export const cityAt = (p: { lat: number; lng: number }): City | undefined => CITIES.find((c) => within(c.box, p, MARGIN));
+export const cityAt = (p: { lat: number; lng: number }): City | undefined => CITIES.find((c) => within(c.box, p, c.margin ?? MARGIN));
 export const inCity = (c: City, p: { lat: number; lng: number }): boolean => within(c.box, p, 0);
 export const boundsOf = ({ box: b }: City): [[number, number], [number, number]] => [[b.s, b.w], [b.n, b.e]];
 
