@@ -134,7 +134,7 @@ stateDiagram-v2
 | (18) | J | `adaptive/optimize.ts` → `objective` |
 | (19) | u* = argmin J | `adaptive/optimize.ts` → `argmin`, `select` |
 | (20)–(22) | ваги | `adaptive/weights.ts` → `adaptWeights`, `normalize` |
-| п. 2.4.5 | гістерезис | `adaptive/hysteresis.ts` → `decideSwitch` |
+| п. 2.4.5 | гістерезис; примусовий поріг Ĝ ≥ 0,40 | `adaptive/hysteresis.ts` → `decideSwitch`; `adaptive/controller.ts` → `step` |
 | (24) | cᵢ(t) з TTL | `sw/policy.ts` → `cacheWeight`; `core/cache-state.ts` |
 | (25) | Q(t+1) | `sync/policy.ts` → `queueBalance` |
 | (26) | K_підтв | `experiments/src/run.ts` (`confirmed`) |

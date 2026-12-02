@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-02T05:45:33.704Z",
+  "N": 5,
+  "SEED": 2026,
+  "WORKERS": 5,
+  "OPS": [
+    "appeal",
+    "outage"
+  ],
+  "LOADS": [
+    "cold",
+    "warm"
+  ],
+  "configs": [
+    "full",
+    "lite-cache",
+    "adaptive"
+  ],
+  "scenarios": [
+    "A",
+    "B",
+    "V",
+    "G",
+    "D",
+    "E"
+  ],
+  "windowMs": 40000,
+  "timescale": 60,
+  "extra": ""
+}

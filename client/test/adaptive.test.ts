@@ -407,6 +407,34 @@ describe('цикл керування', () => {
   });
 });
 
+describe('примусовий поріг Ĝ', () => {
+  const full = () => buildCandidates(OPERATIONS['appeal-submit']).find((c) => c.id === 'full')!;
+  const from = (Ghat: number) => ({ ...initialController(), Ghat, current: full(), lastSwitchAt: 99_000 });
+  // Стабільна мережа, тож за J повний перемагає: вийти з нього змушує лише поріг.
+  const good = { x: state(), observe: false, now: 100_000 };
+  it('Ĝ ≥ порога входу: повний залишаємо одразу, не чекаючи τ_мін', () => {
+    const r = step(from(CONFIG.enterLite + 0.01), input(good));
+    expect(r.applied.candidate.mode).not.toBe('full');
+    expect(r.why).toMatch(/примусовий вихід/);
+  });
+  it('легший уже кращий за J, але виграш менший за δ: за порогом однаково виходимо', () => {
+    const r = step(from(0.6), input({ ...good, x: state({ B: known(0.85), L: known(400), P: known(0.075) }), op: 'appeal-status' }));
+    expect(r.applied.candidate.mode).not.toBe('full');
+  });
+  it('між порогами повний режим утримується', () => {
+    const r = step(from((CONFIG.enterLite + CONFIG.exitLite) / 2), input(good));
+    expect(r.applied.candidate.mode).toBe('full');
+  });
+  it('за порогом повний не обирається й на старті', () => {
+    const r = step({ ...initialController(), Ghat: 0.9 }, input(good));
+    expect(r.applied.candidate.mode).not.toBe('full');
+  });
+  it('ручний вибір «Повний» має пріоритет над порогом', () => {
+    const r = step(from(0.9), input({ ...good, choice: 'full' }));
+    expect(r.applied.candidate.mode).toBe('full');
+  });
+});
+
 describe('телеметрія, формула (6)', () => {
   const s = (o: Partial<NetworkSample>): NetworkSample => ({
     at: 1000,

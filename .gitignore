@@ -4,6 +4,8 @@ dist
 *.sqlite-*
 experiments/results/*
 !experiments/results/.gitkeep
+!experiments/results/pilot
+!experiments/results/storm
 playwright-report
 test-results
 .env

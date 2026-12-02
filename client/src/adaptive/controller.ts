@@ -1,3 +1,4 @@
+import { CONFIG } from './config.ts';
 import { buildCandidates } from './candidates.ts';
 import { degradationIndex, forecast } from './degradation.ts';
 import { evaluate } from './evaluate.ts';
@@ -81,6 +82,16 @@ export function step(prev: ControllerState, i: StepInput): StepResult {
   const evaluations = candidates.map((c) => evaluate(c, ctx));
 
   let selection = select(evaluations, i.x.C.value, current);
+  // Примусовий поріг: за прогнозу Ĝ ≥ порога входу повний режим не обирається, навіть якщо J у нього менший.
+  // Якщо жоден легший режим не допустимий, лишається звичайний вибір: краще повний, ніж офлайн без потреби.
+  let forced = false;
+  if (i.choice === 'auto' && selection.kind === 'online' && selection.chosen.candidate.mode === 'full' && Ghat !== null && Ghat >= CONFIG.enterLite) {
+    const lighter = argmin(evaluations.filter((e) => e.candidate.mode !== 'full'), current?.id ?? null);
+    if (lighter) {
+      selection = { kind: 'online', chosen: lighter };
+      forced = true;
+    }
+  }
   let choiceRejected: string | null = null;
   let manual = false;
 
@@ -103,10 +114,15 @@ export function step(prev: ControllerState, i: StepInput): StepResult {
   const currentEval = current
     ? (evaluations.find((e) => e.candidate.id === current.id) ?? null)
     : null;
+  // Поріг діє й тоді, коли легший режим уже кращий за J: вихід не чекає ні δ, ні τ_мін.
+  const overThreshold = i.choice === 'auto' && Ghat !== null && Ghat >= CONFIG.enterLite;
+  const leaveFull = (forced || overThreshold) && currentEval?.candidate.mode === 'full' && optimum.candidate.mode !== 'full' && optimum.candidate.mode !== 'offline';
   const d =
     manual && currentEval?.candidate.id !== optimum.candidate.id
       ? { switch: true, why: 'ручний вибір користувача' }
-      : decideSwitch({
+      : leaveFull
+        ? { switch: true, why: `Ĝ=${Ghat!.toFixed(2)} ≥ ${CONFIG.enterLite}: примусовий вихід із повного режиму` }
+        : decideSwitch({
           current: currentEval,
           target: optimum,
           currentFeasible: currentEval?.feasible ?? false,

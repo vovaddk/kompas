@@ -24,6 +24,8 @@ const N = Number(a.n ?? 30);
 const WORKERS = Number(a.workers ?? 1);
 const SEED = Number(a.seed ?? 2026);
 const OUT = a.out ?? 'results';
+/** Скільки прогонів витримує один запуск браузера. */
+const RECYCLE = Number(a.recycle ?? 20);
 const list = (v: string | undefined, d: readonly string[]) => (v ? v.split(',') : [...d]);
 const OPS = list(a.ops, ['appeal', 'outage']);
 const LOADS = list(a.loads, ['cold', 'warm']);
@@ -296,32 +298,71 @@ async function main() {
   await Promise.all(
     Array.from({ length: WORKERS }, async (_, w) => {
       const server = await TestServer.start(4400 + w);
-      const browser = await chromium.launch({ args: launchArgs(9400 + w) });
-      const throttle = await WorkerThrottle.connect(9400 + w);
+      // Браузер перезапускається регулярно й після падіння: довга серія не накопичує стан.
+      let browser = null as Browser | null;
+      let throttle = null as WorkerThrottle | null;
+      let used = 0;
+      let closing = false;
+      const fresh = async () => {
+        closing = true;
+        throttle?.close();
+        await browser?.close().catch(() => undefined);
+        closing = false;
+        const b = await chromium.launch({ args: launchArgs(9400 + w) });
+        b.on('disconnected', () => {
+          if (!closing)
+            console.error(`
+Браузер робочого процесу ${w} несподівано закрився, перезапуск`);
+        });
+        browser = b;
+        throttle = await WorkerThrottle.connect(9400 + w);
+        used = 0;
+      };
       for (let t = queue.shift(); t; t = queue.shift()) {
-        try {
-          const row = await runTrial(browser, throttle, server, t);
+        let row: Row | null = null;
+        let error = '';
+        for (let attempt = 1; attempt <= 2 && !row; attempt++) {
+          try {
+            if (!browser || !browser.isConnected() || used >= RECYCLE) await fresh();
+            used++;
+            row = await runTrial(browser!, throttle!, server, t);
+          } catch (e) {
+            error = (e as Error).message.split('\n')[0]!;
+            // Невдача могла зіпсувати браузер: наступна спроба почнеться з чистого.
+            used = RECYCLE;
+          }
+        }
+        if (row) {
           if (first) {
-            writeFileSync(file, `${header(row)}\n`);
+            writeFileSync(
+              file,
+              `${header(row)}
+`,
+            );
             first = false;
           }
-          appendFileSync(file, `${line(row)}\n`);
-        } catch (e) {
-          failed++;
-          console.error(
-            `\nПрогін не вдався: ${t.op}/${t.config}/${t.scenario.letter}/${t.load}/${t.rep}: ${(e as Error).message.split('\n')[0]}`,
+          appendFileSync(
+            file,
+            `${line(row)}
+`,
           );
+        } else {
+          failed++;
+          console.error(`
+Прогін не вдався: ${t.op}/${t.config}/${t.scenario.letter}/${t.load}/${t.rep}: ${error}`);
         }
         done++;
         if (done % 10 === 0 || done === all.length) {
           const left = ((Date.now() - started) / done) * (all.length - done);
           process.stdout.write(
-            `\r${done}/${all.length}, невдалих ${failed}, лишилося ~${Math.ceil(left / 60_000)} хв   `,
+            `
+${done}/${all.length}, невдалих ${failed}, лишилося ~${Math.ceil(left / 60_000)} хв   `,
           );
         }
       }
-      throttle.close();
-      await browser.close();
+      closing = true;
+      throttle?.close();
+      await browser?.close();
       await server.stop();
     }),
   );

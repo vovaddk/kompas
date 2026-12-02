@@ -1,0 +1,757 @@
+﻿op,scenario,load,config,metric,title,n,n_total,mean,median,p95,ci_low,ci_high
+appeal,А,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,436.2,438,444.6,430.6,441.815
+appeal,А,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,81206.4,81206,81207,81206,81206.8
+appeal,А,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,81206.4,81206,81207,81206,81206.8
+appeal,А,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,А,cold,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,А,cold,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,А,cold,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,721.6,727,747.6,702.4,739.2
+appeal,А,cold,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,А,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,А,cold,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,А,cold,adaptive,lcp_ms,"LCP, мс",5,5,438.4,440,446.4,433.6,443.24
+appeal,А,cold,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,А,cold,adaptive,cls,CLS,5,5,0.001,0.001,0.001,0,0.001
+appeal,А,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,546,548,559.4,535.6,556.4
+appeal,А,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,81206.6,81207,81207,81206.2,81207
+appeal,А,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,81206.6,81207,81207,81206.2,81207
+appeal,А,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,А,cold,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,А,cold,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,А,cold,full,t_confirm_ms,"Час до підтвердження, мс",5,5,758.8,755,774.4,749,768.82
+appeal,А,cold,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,А,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,А,cold,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,А,cold,full,lcp_ms,"LCP, мс",5,5,547.2,548,560,536.8,557.6
+appeal,А,cold,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,А,cold,full,cls,CLS,5,5,0.114,0.108,0.167,0.081,0.152
+appeal,А,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,441,437,454.8,433.4,450.4
+appeal,А,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,57572.4,57572,57573,57572,57572.8
+appeal,А,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,57572.4,57572,57573,57572,57572.8
+appeal,А,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,А,cold,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,А,cold,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,А,cold,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,678.2,679,697.6,661.8,692.4
+appeal,А,cold,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,А,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,А,cold,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,А,cold,lite-cache,lcp_ms,"LCP, мс",5,5,444,440,457.6,436.8,453.6
+appeal,А,cold,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,А,cold,lite-cache,cls,CLS,5,5,0,0,0,0,0
+appeal,А,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,66.2,67,71.8,62.6,69.8
+appeal,А,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4486.6,4487,4487,4486.2,4487
+appeal,А,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,4486.6,4487,4487,4486.2,4487
+appeal,А,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,А,warm,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,А,warm,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,А,warm,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,354.6,348,369.8,346.4,364.6
+appeal,А,warm,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,А,warm,adaptive,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,А,warm,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,А,warm,adaptive,lcp_ms,"LCP, мс",5,5,114.4,116,122.4,109.6,119.24
+appeal,А,warm,adaptive,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,А,warm,adaptive,cls,CLS,5,5,0.181,0.181,0.181,0.181,0.181
+appeal,А,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,203.4,208,215.2,192.6,212.8
+appeal,А,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,5753.6,5754,5754,5753.2,5754
+appeal,А,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,5753.6,5754,5754,5753.2,5754
+appeal,А,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,А,warm,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,А,warm,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,А,warm,full,t_confirm_ms,"Час до підтвердження, мс",5,5,428,429,437.2,420.6,434.6
+appeal,А,warm,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,А,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,А,warm,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,А,warm,full,lcp_ms,"LCP, мс",5,5,206.4,212,219.2,195.2,216.8
+appeal,А,warm,full,inp_ms,"INP, мс",5,5,28.8,32,32,22.4,32
+appeal,А,warm,full,cls,CLS,5,5,0.112,0.108,0.118,0.108,0.116
+appeal,А,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,96,95,101.2,92.6,99.6
+appeal,А,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4486.4,4486,4487,4486,4486.8
+appeal,А,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,4486.4,4486,4487,4486,4486.8
+appeal,А,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,А,warm,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,А,warm,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,А,warm,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,326.8,329,343.2,316.2,337.2
+appeal,А,warm,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,А,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,А,warm,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,А,warm,lite-cache,lcp_ms,"LCP, мс",5,5,97.6,96,103.2,94.4,101.6
+appeal,А,warm,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,А,warm,lite-cache,cls,CLS,5,5,0,0,0,0,0
+appeal,Б,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1204.4,1204,1211,1200,1208.8
+appeal,Б,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,79699.8,75284,93301,72811.2,88389.4
+appeal,Б,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,69215.8,64599,86087.4,61587.8,80212.6
+appeal,Б,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Б,cold,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Б,cold,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Б,cold,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,2017.8,1604,3274.4,1586.77,2853.4
+appeal,Б,cold,adaptive,api_retries,Повторні API-запити,5,5,0.2,0,0.8,0,0.6
+appeal,Б,cold,adaptive,mode_switches,Перемикання режиму,5,5,0.2,0,0.8,0,0.6
+appeal,Б,cold,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Б,cold,adaptive,lcp_ms,"LCP, мс",5,5,1204.8,1204,1211.2,1200,1208.8
+appeal,Б,cold,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Б,cold,adaptive,cls,CLS,5,5,0.025,0,0.101,0,0.076
+appeal,Б,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1432,1439,1447.4,1419.2,1443.8
+appeal,Б,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,81527.4,81207,82488.6,81207,82168.2
+appeal,Б,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,81527.4,81207,82488.6,81207,82168.2
+appeal,Б,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Б,cold,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Б,cold,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Б,cold,full,t_confirm_ms,"Час до підтвердження, мс",5,5,1863.6,1806,2048.8,1788.4,1983.4
+appeal,Б,cold,full,api_retries,Повторні API-запити,5,5,0.2,0,0.8,0,0.6
+appeal,Б,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Б,cold,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Б,cold,full,lcp_ms,"LCP, мс",5,5,1433.6,1440,1447.2,1422.4,1444.8
+appeal,Б,cold,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,Б,cold,full,cls,CLS,5,5,0.292,0.12,0.969,0.032,0.741
+appeal,Б,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1197.6,1193,1210.8,1190.6,1206.2
+appeal,Б,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,72972.8,70282,81046,70281.4,78355
+appeal,Б,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,60784.8,58381,67997,58380.4,65593
+appeal,Б,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Б,cold,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Б,cold,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Б,cold,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,1614.4,1562,1787.2,1551.2,1729.4
+appeal,Б,cold,lite-cache,api_retries,Повторні API-запити,5,5,0.2,0,0.8,0,0.6
+appeal,Б,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Б,cold,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Б,cold,lite-cache,lcp_ms,"LCP, мс",5,5,1200,1196,1213.6,1192.8,1208.8
+appeal,Б,cold,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Б,cold,lite-cache,cls,CLS,5,5,0.2,0,0.8,0,0.6
+appeal,Б,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,71.8,65,94,63.8,86.6
+appeal,Б,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4487,4487,4487,4487,4487
+appeal,Б,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,4487,4487,4487,4487,4487
+appeal,Б,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Б,warm,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Б,warm,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Б,warm,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,500.4,500,512.6,491.8,509.2
+appeal,Б,warm,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Б,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,Б,warm,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Б,warm,adaptive,lcp_ms,"LCP, мс",5,5,115.2,120,120,107.2,120
+appeal,Б,warm,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Б,warm,adaptive,cls,CLS,5,5,0.13,0.131,0.131,0.13,0.131
+appeal,Б,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,361.8,360,368.4,357.6,366.4
+appeal,Б,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,5754,5754,5754,5754,5754
+appeal,Б,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,5754,5754,5754,5754,5754
+appeal,Б,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Б,warm,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Б,warm,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Б,warm,full,t_confirm_ms,"Час до підтвердження, мс",5,5,736.2,742,746.2,727.595,744.4
+appeal,Б,warm,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Б,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Б,warm,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Б,warm,full,lcp_ms,"LCP, мс",5,5,366.4,364,374.4,362.4,372
+appeal,Б,warm,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,Б,warm,full,cls,CLS,5,5,0.114,0.108,0.167,0.081,0.152
+appeal,Б,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,94.2,93,100.2,91.6,98.2
+appeal,Б,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4487,4487,4487,4487,4487
+appeal,Б,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,4487,4487,4487,4487,4487
+appeal,Б,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Б,warm,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Б,warm,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Б,warm,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,478.8,476,486,474.8,483.2
+appeal,Б,warm,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Б,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Б,warm,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Б,warm,lite-cache,lcp_ms,"LCP, мс",5,5,96,96,102.4,92.8,100
+appeal,Б,warm,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Б,warm,lite-cache,cls,CLS,5,5,0,0,0,0,0
+appeal,В,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,3051.6,3047,3079.8,3032.6,3070.2
+appeal,В,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,81061.8,81463,82937,78778.03,82642.2
+appeal,В,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,67918.2,67369,69601,66675.78,69154.6
+appeal,В,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,В,cold,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,В,cold,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,В,cold,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,3834.2,3854,3855.6,3810.2,3854.8
+appeal,В,cold,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,В,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,В,cold,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,В,cold,adaptive,lcp_ms,"LCP, мс",5,5,3053.6,3048,3081.6,3035.2,3072
+appeal,В,cold,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,В,cold,adaptive,cls,CLS,5,5,0.126,0.126,0.126,0.126,0.126
+appeal,В,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,3561,3558,3580.6,3548.8,3574.6
+appeal,В,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82009,82009,82009,82009,82009
+appeal,В,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,82009,82009,82009,82009,82009
+appeal,В,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,В,cold,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,В,cold,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,В,cold,full,t_confirm_ms,"Час до підтвердження, мс",5,5,4300.6,4296,4333.8,4275.2,4326
+appeal,В,cold,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,В,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,В,cold,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,В,cold,full,lcp_ms,"LCP, мс",5,5,3563.2,3560,3582.4,3550.4,3577.6
+appeal,В,cold,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,В,cold,full,cls,CLS,5,5,1.12,1.12,1.12,1.12,1.12
+appeal,В,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,3041.4,3050,3052.6,3028.8,3051.6
+appeal,В,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,80071,81463,82937,77499.8,82642.2
+appeal,В,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,68261.8,67369,69601,67369,69154.6
+appeal,В,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,В,cold,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,В,cold,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,В,cold,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,3815,3821,3854.4,3783.2,3845.8
+appeal,В,cold,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,В,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,В,cold,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,В,cold,lite-cache,lcp_ms,"LCP, мс",5,5,3044,3052,3055.2,3032.8,3053.6
+appeal,В,cold,lite-cache,inp_ms,"INP, мс",5,5,17.6,16,22.4,16,20.8
+appeal,В,cold,lite-cache,cls,CLS,5,5,1,1,1,1,1
+appeal,В,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,69.8,61,94.6,60.6,86.2
+appeal,В,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4487,4487,4487,4487,4487
+appeal,В,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,4487,4487,4487,4487,4487
+appeal,В,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,В,warm,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,В,warm,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,В,warm,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,878.8,859,930.4,857.8,913.2
+appeal,В,warm,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,В,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,В,warm,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,В,warm,adaptive,lcp_ms,"LCP, мс",5,5,109.6,108,118.4,104.8,115.2
+appeal,В,warm,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,В,warm,adaptive,cls,CLS,5,5,0.256,0.256,0.256,0.256,0.256
+appeal,В,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,701.6,701,711.2,696.2,707.405
+appeal,В,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,6556,6556,6556,6556,6556
+appeal,В,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,6556,6556,6556,6556,6556
+appeal,В,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,В,warm,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,В,warm,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,В,warm,full,t_confirm_ms,"Час до підтвердження, мс",5,5,1467.6,1477,1479,1456.6,1478.6
+appeal,В,warm,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,В,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,В,warm,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,В,warm,full,lcp_ms,"LCP, мс",5,5,706.4,704,715.2,700.8,712
+appeal,В,warm,full,inp_ms,"INP, мс",5,5,35.2,32,44.8,32,41.6
+appeal,В,warm,full,cls,CLS,5,5,1.065,1.063,1.108,1.027,1.099
+appeal,В,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,100,97,108.8,96.2,105.6
+appeal,В,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4487,4487,4487,4487,4487
+appeal,В,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,4487,4487,4487,4487,4487
+appeal,В,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,В,warm,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,В,warm,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,В,warm,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,867,875,876.8,856.595,876.2
+appeal,В,warm,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,В,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,В,warm,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,В,warm,lite-cache,lcp_ms,"LCP, мс",5,5,102.4,100,110.4,98.4,107.2
+appeal,В,warm,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,В,warm,lite-cache,cls,CLS,5,5,1,1,1,1,1
+appeal,Г,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,6693,1871,13946,1861.6,11527.8
+appeal,Г,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82936.8,82937,82937,82936.4,82937
+appeal,Г,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,69600.8,69601,69601,69600.4,69601
+appeal,Г,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Г,cold,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Г,cold,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Г,cold,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,7258.6,2438,14506.2,2433.995,12090.415
+appeal,Г,cold,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Г,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,Г,cold,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Г,cold,adaptive,lcp_ms,"LCP, мс",5,5,1865.6,1860,1875.2,1860,1872
+appeal,Г,cold,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Г,cold,adaptive,cls,CLS,5,5,0,0,0,0,0
+appeal,Г,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,7077.2,2249,14341.4,2234.4,11922.2
+appeal,Г,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82008.8,82009,82009,82008.4,82009
+appeal,Г,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,82008.8,82009,82009,82008.4,82009
+appeal,Г,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Г,cold,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Г,cold,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Г,cold,full,t_confirm_ms,"Час до підтвердження, мс",5,5,7608.4,2778,14886.2,2759.2,12462.035
+appeal,Г,cold,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Г,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Г,cold,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Г,cold,full,lcp_ms,"LCP, мс",5,5,2256.8,2252,2285.6,2235.2,2278.4
+appeal,Г,cold,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,Г,cold,full,cls,CLS,5,5,0.056,0.041,0.12,0.008,0.104
+appeal,Г,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,6710.2,1881,13964.2,1876.2,11547
+appeal,Г,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82937,82937,82937,82937,82937
+appeal,Г,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,69601,69601,69601,69601,69601
+appeal,Г,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Г,cold,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Г,cold,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Г,cold,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,7292.2,2464,14558.8,2454.4,12138
+appeal,Г,cold,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Г,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Г,cold,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Г,cold,lite-cache,lcp_ms,"LCP, мс",5,5,1884.8,1884,1894.4,1877.6,1891.2
+appeal,Г,cold,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Г,cold,lite-cache,cls,CLS,5,5,0,0,0,0,0
+appeal,Г,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,68.8,67,76.2,64.2,74.2
+appeal,Г,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,3187.8,2322,4487,2321.6,4054
+appeal,Г,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,2710.2,1526,4487,1525.6,3894.8
+appeal,Г,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Г,warm,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Г,warm,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Г,warm,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,10047.6,13267,18454.6,3204.2,16891
+appeal,Г,warm,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Г,warm,adaptive,mode_switches,Перемикання режиму,5,5,1.6,2,2,1.2,2
+appeal,Г,warm,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Г,warm,adaptive,lcp_ms,"LCP, мс",2,5,114,114,115.8,112,116
+appeal,Г,warm,adaptive,inp_ms,"INP, мс",2,5,16,16,16,16,16
+appeal,Г,warm,adaptive,cls,CLS,2,5,0.13,0.13,0.13,0.13,0.13
+appeal,Г,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,6957.8,8567,13796,2137.4,11801.6
+appeal,Г,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,6555.4,6556,6556,6554.6,6556
+appeal,Г,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,6555.4,6556,6556,6554.6,6556
+appeal,Г,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Г,warm,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Г,warm,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Г,warm,full,t_confirm_ms,"Час до підтвердження, мс",5,5,7504.6,9092,14353,2682.6,12356.65
+appeal,Г,warm,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Г,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Г,warm,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Г,warm,full,lcp_ms,"LCP, мс",5,5,527.2,528,539.2,517.6,536
+appeal,Г,warm,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,Г,warm,full,cls,CLS,5,5,0.154,0.181,0.181,0.1,0.181
+appeal,Г,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,93.2,92,100.2,90,97.8
+appeal,Г,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,2678.6,1473,4487,1473,3884.2
+appeal,Г,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,2201,677,4487,677,3725
+appeal,Г,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Г,warm,lite-cache,confirmed,"K_підтв, формула (26)",5,5,0.4,0,1,0,0.8
+appeal,Г,warm,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Г,warm,lite-cache,t_confirm_ms,"Час до підтвердження, мс",2,5,656,656,657.8,654,658
+appeal,Г,warm,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Г,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Г,warm,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Г,warm,lite-cache,lcp_ms,"LCP, мс",2,5,94,94,95.8,92,96
+appeal,Г,warm,lite-cache,inp_ms,"INP, мс",2,5,16,16,16,16,16
+appeal,Г,warm,lite-cache,cls,CLS,2,5,0,0,0,0,0
+appeal,Д,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,2121.4,2123,2124,2118,2123.8
+appeal,Д,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82937,82937,82937,82937,82937
+appeal,Д,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,69601,69601,69601,69601,69601
+appeal,Д,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Д,cold,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Д,cold,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Д,cold,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,2715.6,2713,2729,2709.2,2724.8
+appeal,Д,cold,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Д,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,Д,cold,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Д,cold,adaptive,lcp_ms,"LCP, мс",5,5,2123.2,2124,2127.2,2119.2,2126.4
+appeal,Д,cold,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Д,cold,adaptive,cls,CLS,5,5,0.101,0.126,0.126,0.05,0.126
+appeal,Д,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,2521.2,2514,2545.2,2511.6,2536.8
+appeal,Д,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82009,82009,82009,82009,82009
+appeal,Д,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,82009,82009,82009,82009,82009
+appeal,Д,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Д,cold,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Д,cold,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Д,cold,full,t_confirm_ms,"Час до підтвердження, мс",5,5,3082,3073,3124.8,3059.8,3110.8
+appeal,Д,cold,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Д,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Д,cold,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Д,cold,full,lcp_ms,"LCP, мс",5,5,2523.2,2516,2545.6,2514.4,2537.6
+appeal,Д,cold,full,inp_ms,"INP, мс",5,5,32,32,32,32,32
+appeal,Д,cold,full,cls,CLS,5,5,0.248,0.12,0.824,0.024,0.624
+appeal,Д,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,2111.8,2115,2117.6,2104,2116.6
+appeal,Д,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,82937,82937,82937,82937,82937
+appeal,Д,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,69601,69601,69601,69601,69601
+appeal,Д,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Д,cold,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Д,cold,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Д,cold,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,2700.4,2704,2711.8,2686.6,2710
+appeal,Д,cold,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Д,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Д,cold,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Д,cold,lite-cache,lcp_ms,"LCP, мс",5,5,2114.4,2116,2120,2107.2,2119.2
+appeal,Д,cold,lite-cache,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Д,cold,lite-cache,cls,CLS,5,5,0,0,0,0,0
+appeal,Д,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,100.2,101,105.6,95.6,104.2
+appeal,Д,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4487,4487,4487,4487,4487
+appeal,Д,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,4487,4487,4487,4487,4487
+appeal,Д,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Д,warm,adaptive,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Д,warm,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Д,warm,adaptive,t_confirm_ms,"Час до підтвердження, мс",5,5,700.2,706,717,685.6,713.2
+appeal,Д,warm,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Д,warm,adaptive,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Д,warm,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Д,warm,adaptive,lcp_ms,"LCP, мс",5,5,102.4,104,108,96.8,107.2
+appeal,Д,warm,adaptive,inp_ms,"INP, мс",5,5,16,16,16,16,16
+appeal,Д,warm,adaptive,cls,CLS,5,5,0.076,0.126,0.126,0.025,0.126
+appeal,Д,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,557.6,558,562.6,554,561.2
+appeal,Д,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,6556,6556,6556,6556,6556
+appeal,Д,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,6556,6556,6556,6556,6556
+appeal,Д,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Д,warm,full,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Д,warm,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Д,warm,full,t_confirm_ms,"Час до підтвердження, мс",5,5,1135.4,1140,1146.6,1126.6,1143.6
+appeal,Д,warm,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Д,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Д,warm,full,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Д,warm,full,lcp_ms,"LCP, мс",5,5,559.2,556,564,556,562.4
+appeal,Д,warm,full,inp_ms,"INP, мс",5,5,30.4,32,32,27.2,32
+appeal,Д,warm,full,cls,CLS,5,5,0.158,0.181,0.181,0.11,0.181
+appeal,Д,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,94.2,95,102,89,99.4
+appeal,Д,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4487,4487,4487,4487,4487
+appeal,Д,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,4487,4487,4487,4487,4487
+appeal,Д,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Д,warm,lite-cache,confirmed,"K_підтв, формула (26)",5,5,1,1,1,1,1
+appeal,Д,warm,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Д,warm,lite-cache,t_confirm_ms,"Час до підтвердження, мс",5,5,676,673,694.4,665.8,688.4
+appeal,Д,warm,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Д,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Д,warm,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Д,warm,lite-cache,lcp_ms,"LCP, мс",5,5,96,96,103.2,91.2,100.8
+appeal,Д,warm,lite-cache,inp_ms,"INP, мс",5,5,14.4,16,16,11.2,16
+appeal,Д,warm,lite-cache,cls,CLS,5,5,0.2,0,0.8,0,0.6
+appeal,Е,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+appeal,Е,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,confirmed,"K_підтв, формула (26)",5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,t_confirm_ms,"Час до підтвердження, мс",0,5,,,,,
+appeal,Е,cold,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Е,cold,adaptive,i_inf,"I_інф, формула (29)",0,5,,,,,
+appeal,Е,cold,adaptive,lcp_ms,"LCP, мс",0,5,,,,,
+appeal,Е,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+appeal,Е,cold,adaptive,cls,CLS,0,5,,,,,
+appeal,Е,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+appeal,Е,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+appeal,Е,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+appeal,Е,cold,full,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+appeal,Е,cold,full,confirmed,"K_підтв, формула (26)",5,5,0,0,0,0,0
+appeal,Е,cold,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Е,cold,full,t_confirm_ms,"Час до підтвердження, мс",0,5,,,,,
+appeal,Е,cold,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Е,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Е,cold,full,i_inf,"I_інф, формула (29)",0,5,,,,,
+appeal,Е,cold,full,lcp_ms,"LCP, мс",0,5,,,,,
+appeal,Е,cold,full,inp_ms,"INP, мс",0,5,,,,,
+appeal,Е,cold,full,cls,CLS,0,5,,,,,
+appeal,Е,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+appeal,Е,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,confirmed,"K_підтв, формула (26)",5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,t_confirm_ms,"Час до підтвердження, мс",0,5,,,,,
+appeal,Е,cold,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Е,cold,lite-cache,i_inf,"I_інф, формула (29)",0,5,,,,,
+appeal,Е,cold,lite-cache,lcp_ms,"LCP, мс",0,5,,,,,
+appeal,Е,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+appeal,Е,cold,lite-cache,cls,CLS,0,5,,,,,
+appeal,Е,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,72.2,65,96.2,63.8,88.2
+appeal,Е,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,796,796,796,796,796
+appeal,Е,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+appeal,Е,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Е,warm,adaptive,confirmed,"K_підтв, формула (26)",5,5,0,0,0,0,0
+appeal,Е,warm,adaptive,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Е,warm,adaptive,t_confirm_ms,"Час до підтвердження, мс",0,5,,,,,
+appeal,Е,warm,adaptive,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Е,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+appeal,Е,warm,adaptive,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Е,warm,adaptive,lcp_ms,"LCP, мс",0,5,,,,,
+appeal,Е,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+appeal,Е,warm,adaptive,cls,CLS,0,5,,,,,
+appeal,Е,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+appeal,Е,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+appeal,Е,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+appeal,Е,warm,full,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+appeal,Е,warm,full,confirmed,"K_підтв, формула (26)",5,5,0,0,0,0,0
+appeal,Е,warm,full,saved_local,K_лок,5,5,0,0,0,0,0
+appeal,Е,warm,full,t_confirm_ms,"Час до підтвердження, мс",0,5,,,,,
+appeal,Е,warm,full,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Е,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Е,warm,full,i_inf,"I_інф, формула (29)",0,5,,,,,
+appeal,Е,warm,full,lcp_ms,"LCP, мс",0,5,,,,,
+appeal,Е,warm,full,inp_ms,"INP, мс",0,5,,,,,
+appeal,Е,warm,full,cls,CLS,0,5,,,,,
+appeal,Е,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,99.2,98,105.2,95.6,103
+appeal,Е,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,796,796,796,796,796
+appeal,Е,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+appeal,Е,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+appeal,Е,warm,lite-cache,confirmed,"K_підтв, формула (26)",5,5,0,0,0,0,0
+appeal,Е,warm,lite-cache,saved_local,K_лок,5,5,1,1,1,1,1
+appeal,Е,warm,lite-cache,t_confirm_ms,"Час до підтвердження, мс",0,5,,,,,
+appeal,Е,warm,lite-cache,api_retries,Повторні API-запити,5,5,0,0,0,0,0
+appeal,Е,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+appeal,Е,warm,lite-cache,i_inf,"I_інф, формула (29)",5,5,1,1,1,1,1
+appeal,Е,warm,lite-cache,lcp_ms,"LCP, мс",0,5,,,,,
+appeal,Е,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+appeal,Е,warm,lite-cache,cls,CLS,0,5,,,,,
+outage,А,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,624,622,642,615.4,635.8
+outage,А,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,126793.4,126719,127016.6,126719,126942.2
+outage,А,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,121110.4,121036,121333.6,121036,121259.2
+outage,А,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,А,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,А,cold,adaptive,lcp_ms,"LCP, мс",5,5,517.6,512,541.6,507.2,533.6
+outage,А,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,А,cold,adaptive,cls,CLS,5,5,0.038,0.041,0.041,0.036,0.041
+outage,А,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,658.2,659,661.6,655.4,660.6
+outage,А,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,91735.4,91661,91958.6,91661,91884.2
+outage,А,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,91735.4,91661,91958.6,91661,91884.2
+outage,А,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,А,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,А,cold,full,lcp_ms,"LCP, мс",5,5,542.4,544,547.2,538.4,545.6
+outage,А,cold,full,inp_ms,"INP, мс",0,5,,,,,
+outage,А,cold,full,cls,CLS,5,5,0.061,0.034,0.139,0.034,0.113
+outage,А,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,641.6,642,660.2,629.8,653.82
+outage,А,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,98806,98806,98806,98806,98806
+outage,А,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,93123,93123,93123,93123,93123
+outage,А,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,А,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,А,cold,lite-cache,lcp_ms,"LCP, мс",5,5,521.6,520,540.8,510.4,534.4
+outage,А,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,А,cold,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,А,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,103,96,133.4,80.8,125.2
+outage,А,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,12277,12277,12277,12277,12277
+outage,А,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,11481,11481,11481,11481,11481
+outage,А,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,А,warm,adaptive,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,А,warm,adaptive,lcp_ms,"LCP, мс",5,5,123.2,128,139.2,108.8,136
+outage,А,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,А,warm,adaptive,cls,CLS,5,5,0.02,0.011,0.034,0.011,0.029
+outage,А,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,320.6,316,331.4,313.6,328.2
+outage,А,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,12748,12748,12748,12748,12748
+outage,А,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,12748,12748,12748,12748,12748
+outage,А,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,А,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,А,warm,full,lcp_ms,"LCP, мс",5,5,204,204,210.4,200.8,208.02
+outage,А,warm,full,inp_ms,"INP, мс",0,5,,,,,
+outage,А,warm,full,cls,CLS,5,5,0.033,0.033,0.033,0.032,0.033
+outage,А,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,124.8,124,133,119.4,130.8
+outage,А,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,7999,7999,7999,7999,7999
+outage,А,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,7203,7203,7203,7203,7203
+outage,А,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,А,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,А,warm,lite-cache,lcp_ms,"LCP, мс",5,5,97.6,96,106.4,92,104
+outage,А,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,А,warm,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Б,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1917.6,1666,2701.8,1645.8,2440
+outage,Б,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,98538.2,98806,98806,98002.6,98806
+outage,Б,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,92855.2,93123,93123,92319.6,93123
+outage,Б,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Б,cold,adaptive,mode_switches,Перемикання режиму,5,5,0.2,0,0.8,0,0.6
+outage,Б,cold,adaptive,lcp_ms,"LCP, мс",5,5,1380,1392,1405.6,1357.6,1400
+outage,Б,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Б,cold,adaptive,cls,CLS,5,5,0.129,0.044,0.384,0.044,0.299
+outage,Б,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1922.6,1722,2522.2,1716.8,2321.4
+outage,Б,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,91821.4,91661,92301.4,91661,92141.4
+outage,Б,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,91821.4,91661,92301.4,91661,92141.4
+outage,Б,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Б,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Б,cold,full,lcp_ms,"LCP, мс",5,5,1443.2,1440,1456.8,1436.8,1452
+outage,Б,cold,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Б,cold,full,cls,CLS,5,5,0.124,0.042,0.373,0.041,0.29
+outage,Б,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1929.4,1671,2726,1650.8,2459.4
+outage,Б,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,98823.4,98806,98875.6,98806,98858.2
+outage,Б,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,93140.4,93123,93192.6,93123,93175.2
+outage,Б,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Б,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Б,cold,lite-cache,lcp_ms,"LCP, мс",5,5,1390.4,1396,1405.6,1376.8,1401.6
+outage,Б,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Б,cold,lite-cache,cls,CLS,5,5,0.098,0.044,0.258,0.044,0.204
+outage,Б,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,97.4,106,118.6,79.2,115.6
+outage,Б,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,8676,8676,8676,8676,8676
+outage,Б,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,7880,7880,7880,7880,7880
+outage,Б,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Б,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,Б,warm,adaptive,lcp_ms,"LCP, мс",5,5,112.8,104,131.2,100.8,125.6
+outage,Б,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Б,warm,adaptive,cls,CLS,5,5,0.084,0.068,0.122,0.058,0.11
+outage,Б,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,622.6,623,625.6,620.4,624.6
+outage,Б,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,12822.4,12748,13045.6,12748,12971.2
+outage,Б,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,12822.4,12748,13045.6,12748,12971.2
+outage,Б,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Б,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Б,warm,full,lcp_ms,"LCP, мс",5,5,353.6,356,359.2,346.4,358.4
+outage,Б,warm,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Б,warm,full,cls,CLS,5,5,0.092,0.033,0.268,0.033,0.209
+outage,Б,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,116.4,113,124,112.2,121.4
+outage,Б,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,7999,7999,7999,7999,7999
+outage,Б,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,7203,7203,7203,7203,7203
+outage,Б,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Б,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Б,warm,lite-cache,lcp_ms,"LCP, мс",5,5,88.8,88,92,86.4,91.2
+outage,Б,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Б,warm,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,В,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,4060.4,4074,4084.2,4032.2,4081.2
+outage,В,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,97380,97380,97380,97380,97380
+outage,В,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,90984,90984,90984,90984,90984
+outage,В,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,В,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,В,cold,adaptive,lcp_ms,"LCP, мс",5,5,3436.8,3460,3464,3410.4,3463.2
+outage,В,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,В,cold,adaptive,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,В,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,4326,4325,4348.2,4310.4,4341.2
+outage,В,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,91809.8,91661,92033,91661,91958.6
+outage,В,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,91809.8,91661,92033,91661,91958.6
+outage,В,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,В,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,В,cold,full,lcp_ms,"LCP, мс",5,5,3676,3680,3696.8,3659.2,3691.2
+outage,В,cold,full,inp_ms,"INP, мс",0,5,,,,,
+outage,В,cold,full,cls,CLS,5,5,0.09,0.041,0.163,0.041,0.139
+outage,В,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,4092.6,4101,4113.4,4071.4,4110.2
+outage,В,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,99091,99091,99091,99091,99091
+outage,В,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,93408,93408,93408,93408,93408
+outage,В,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,В,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,В,cold,lite-cache,lcp_ms,"LCP, мс",5,5,3461.6,3468,3485.6,3444,3479.2
+outage,В,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,В,cold,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,В,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,99.2,114,119,81.6,116.8
+outage,В,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,8710.8,8676,8763,8676,8745.6
+outage,В,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,7184.4,7167,7236.6,7167,7219.2
+outage,В,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,В,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,В,warm,adaptive,lcp_ms,"LCP, мс",5,5,119.2,124,128,107.2,127.2
+outage,В,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,В,warm,adaptive,cls,CLS,5,5,0.087,0.119,0.122,0.052,0.121
+outage,В,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1337.6,1341,1346.6,1329,1344.4
+outage,В,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,13063,13120,13435,12822.4,13303.6
+outage,В,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,13063,13120,13435,12822.4,13303.6
+outage,В,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,В,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,В,warm,full,lcp_ms,"LCP, мс",5,5,700.8,696,710.4,696,707.2
+outage,В,warm,full,inp_ms,"INP, мс",0,5,,,,,
+outage,В,warm,full,cls,CLS,5,5,0.208,0.326,0.326,0.09,0.326
+outage,В,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,122,122,127,118,125.8
+outage,В,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,8016.4,7999,8068.6,7999,8051.2
+outage,В,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,6507.4,6490,6559.6,6490,6542.2
+outage,В,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,В,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,В,warm,lite-cache,lcp_ms,"LCP, мс",5,5,93.6,96,99.2,88,97.6
+outage,В,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,В,warm,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Г,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,7485.8,2668,14726.2,2660.4,12314
+outage,Г,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,97397.4,97380,97449.6,97380,97432.2
+outage,Г,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,91001.4,90984,91053.6,90984,91036.2
+outage,Г,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Г,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,Г,cold,adaptive,lcp_ms,"LCP, мс",5,5,2220.8,2220,2224,2218.4,2223.2
+outage,Г,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Г,cold,adaptive,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Г,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,7565.8,2746,14815.6,2734,12399.2
+outage,Г,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,91809.8,91661,92033,91661,91958.6
+outage,Г,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,91809.8,91661,92033,91661,91958.6
+outage,Г,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Г,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Г,cold,full,lcp_ms,"LCP, мс",5,5,2293.6,2292,2303.2,2287.2,2300
+outage,Г,cold,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Г,cold,full,cls,CLS,5,5,0.123,0.045,0.293,0.042,0.236
+outage,Г,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,7454.2,2651,14711.6,2616.6,12296.2
+outage,Г,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,98823.4,98806,98875.6,98806,98858.2
+outage,Г,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,93140.4,93123,93192.6,93123,93175.2
+outage,Г,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Г,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Г,cold,lite-cache,lcp_ms,"LCP, мс",5,5,2183.2,2196,2212,2157.6,2204
+outage,Г,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Г,cold,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Г,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,105.8,113,114,91.2,113.8
+outage,Г,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,3972.6,796,8774.4,796,7173.8
+outage,Г,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,2891.4,0,7265.4,0,5807.4
+outage,Г,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Г,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,Г,warm,adaptive,lcp_ms,"LCP, мс",2,5,116,116,116,116,116
+outage,Г,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Г,warm,adaptive,cls,CLS,2,5,0.123,0.123,0.123,0.123,0.123
+outage,Г,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,7400.6,9019,14240,2572.6,12228.6
+outage,Г,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,12971.2,12748,13417.6,12748,13268.8
+outage,Г,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,12971.2,12748,13417.6,12748,13268.8
+outage,Г,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Г,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Г,warm,full,lcp_ms,"LCP, мс",5,5,525.6,524,534.4,520,531.2
+outage,Г,warm,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Г,warm,full,cls,CLS,5,5,0.124,0.033,0.3,0.032,0.241
+outage,Г,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,117.8,117,121.2,116.2,120
+outage,Г,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,4678.4,3612,8068.6,2200.4,7156.4
+outage,Г,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,3169.4,2103,6559.6,823.415,5647.4
+outage,Г,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Г,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Г,warm,lite-cache,lcp_ms,"LCP, мс",2,5,88,88,91.6,84,92
+outage,Г,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Г,warm,lite-cache,cls,CLS,2,5,0.044,0.044,0.044,0.044,0.044
+outage,Д,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,2904.8,2906,2927.6,2886,2921.6
+outage,Д,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,96684.4,96667,96736.6,96667,96719.2
+outage,Д,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,91001.4,90984,91053.6,90984,91036.2
+outage,Д,cold,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Д,cold,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,Д,cold,adaptive,lcp_ms,"LCP, мс",5,5,2439.2,2444,2454.4,2422.4,2451.2
+outage,Д,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Д,cold,adaptive,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Д,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,3050.6,3054,3064.8,3040,3061.2
+outage,Д,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,91735.4,91661,91958.6,91661,91884.2
+outage,Д,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,91735.4,91661,91958.6,91661,91884.2
+outage,Д,cold,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Д,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Д,cold,full,lcp_ms,"LCP, мс",5,5,2578.4,2576,2590.4,2571.2,2586.4
+outage,Д,cold,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Д,cold,full,cls,CLS,5,5,0.066,0.041,0.139,0.041,0.114
+outage,Д,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,2886.4,2884,2907.8,2872.8,2901.6
+outage,Д,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,98823.4,98806,98875.6,98806,98858.2
+outage,Д,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,93140.4,93123,93192.6,93123,93175.2
+outage,Д,cold,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Д,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Д,cold,lite-cache,lcp_ms,"LCP, мс",5,5,2423.2,2420,2449.6,2410.4,2440.82
+outage,Д,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Д,cold,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Д,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,123.6,123,129.6,119.195,128
+outage,Д,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,5881,5824,6052,5824,5995
+outage,Д,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,4315,4315,4315,4315,4315
+outage,Д,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Д,warm,adaptive,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Д,warm,adaptive,lcp_ms,"LCP, мс",5,5,93.6,96,99.2,88.8,97.6
+outage,Д,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Д,warm,adaptive,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Д,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,1009.4,1009,1025.2,1000.2,1019.6
+outage,Д,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,12971.2,13120,13120,12822.4,13120
+outage,Д,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,12971.2,13120,13120,12822.4,13120
+outage,Д,warm,full,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Д,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Д,warm,full,lcp_ms,"LCP, мс",5,5,547.2,548,552,543.2,551.2
+outage,Д,warm,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Д,warm,full,cls,CLS,5,5,0.111,0.163,0.163,0.059,0.163
+outage,Д,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,120,119,127,115.8,124.6
+outage,Д,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,8016.4,7999,8068.6,7999,8051.2
+outage,Д,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,6490,6490,6490,6490,6490
+outage,Д,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Д,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Д,warm,lite-cache,lcp_ms,"LCP, мс",5,5,92,92,98.4,88.8,96
+outage,Д,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Д,warm,lite-cache,cls,CLS,5,5,0.044,0.044,0.044,0.044,0.044
+outage,Е,cold,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+outage,Е,cold,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+outage,Е,cold,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+outage,Е,cold,adaptive,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+outage,Е,cold,adaptive,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Е,cold,adaptive,lcp_ms,"LCP, мс",0,5,,,,,
+outage,Е,cold,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Е,cold,adaptive,cls,CLS,0,5,,,,,
+outage,Е,cold,full,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+outage,Е,cold,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+outage,Е,cold,full,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+outage,Е,cold,full,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+outage,Е,cold,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Е,cold,full,lcp_ms,"LCP, мс",0,5,,,,,
+outage,Е,cold,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Е,cold,full,cls,CLS,0,5,,,,,
+outage,Е,cold,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+outage,Е,cold,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+outage,Е,cold,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+outage,Е,cold,lite-cache,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+outage,Е,cold,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Е,cold,lite-cache,lcp_ms,"LCP, мс",0,5,,,,,
+outage,Е,cold,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Е,cold,lite-cache,cls,CLS,0,5,,,,,
+outage,Е,warm,adaptive,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,99.6,100,117.4,86,112.2
+outage,Е,warm,adaptive,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,796,796,796,796,796
+outage,Е,warm,adaptive,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+outage,Е,warm,adaptive,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Е,warm,adaptive,mode_switches,Перемикання режиму,5,5,1,1,1,1,1
+outage,Е,warm,adaptive,lcp_ms,"LCP, мс",0,5,,,,,
+outage,Е,warm,adaptive,inp_ms,"INP, мс",0,5,,,,,
+outage,Е,warm,adaptive,cls,CLS,0,5,,,,,
+outage,Е,warm,full,t_ready_ms,"T_ф або час готовності графіка, мс",0,5,,,,,
+outage,Е,warm,full,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,0,0,0,0,0
+outage,Е,warm,full,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+outage,Е,warm,full,opened,Частка відкритих сторінок,5,5,0,0,0,0,0
+outage,Е,warm,full,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Е,warm,full,lcp_ms,"LCP, мс",0,5,,,,,
+outage,Е,warm,full,inp_ms,"INP, мс",0,5,,,,,
+outage,Е,warm,full,cls,CLS,0,5,,,,,
+outage,Е,warm,lite-cache,t_ready_ms,"T_ф або час готовності графіка, мс",5,5,117.8,119,121.4,114.8,120.4
+outage,Е,warm,lite-cache,bytes_server,"D за сокетами сервера: увесь трафік, зокрема Service Worker, байт",5,5,796,796,796,796,796
+outage,Е,warm,lite-cache,bytes_cdp,"D за CDP (контроль), байт",5,5,0,0,0,0,0
+outage,Е,warm,lite-cache,opened,Частка відкритих сторінок,5,5,1,1,1,1,1
+outage,Е,warm,lite-cache,mode_switches,Перемикання режиму,5,5,0,0,0,0,0
+outage,Е,warm,lite-cache,lcp_ms,"LCP, мс",0,5,,,,,
+outage,Е,warm,lite-cache,inp_ms,"INP, мс",0,5,,,,,
+outage,Е,warm,lite-cache,cls,CLS,0,5,,,,,
